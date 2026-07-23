@@ -316,8 +316,8 @@ body{
 
 .modal-gallery{
     display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:15px;
+    grid-template-columns:1.2fr 1fr;
+    gap:20px;
     padding:20px;
 }
 
@@ -326,6 +326,30 @@ body{
     height:300px;
     object-fit:cover;
     border-radius:10px;
+}
+
+.gallery-thumbnails {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+}
+
+.gallery-thumb {
+    width: 65px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    opacity: 0.7;
+    transition: 0.2s;
+}
+
+.gallery-thumb:hover, .gallery-thumb.active-thumb {
+    border-color: #e67e22;
+    opacity: 1;
 }
 
 .related-section {
@@ -442,6 +466,8 @@ body{
 
 .status-success { background: #e6f4ea; color: #137333; }
 .status-pending { background: #ffeec2; color: #b06000; }
+.status-info { background: #e8f0fe; color: #1a73e8; }
+.status-danger { background: #fce8e6; color: #c5221f; }
 
 .action-btn {
     border: none;
@@ -454,6 +480,7 @@ body{
 }
 .btn-edit { background: #2980b9; color: #fff; }
 .btn-delete { background: #c0392b; color: #fff; }
+.btn-approve { background: #27ae60; color: #fff; }
 
 .page-section {
     background: #fff;
@@ -496,6 +523,40 @@ body{
 .btn-instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
 .btn-facebook { background-color: #1877f2; }
 .btn-x { background-color: #000000; }
+
+.gallery-grid-admin {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.gallery-card-admin {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.gallery-card-admin img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+}
+
+.gallery-card-admin .info {
+    padding: 10px;
+}
+
+.gallery-card-admin .info h4 {
+    font-size: 14px;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
 
 footer {
     background: #0f2c59;
@@ -654,11 +715,16 @@ footer {
             <h2><i class="fa fa-user-tie"></i> Consult a Licensed Real Estate Agent</h2>
             <p style="margin-bottom:20px; color:#666;">Schedule site visits, inquire about lease terms, or explore commercial developments.</p>
             
-            <form onsubmit="event.preventDefault(); alert('Inquiry sent to our real estate agent! We will contact you shortly.');" style="display:grid; gap:15px; max-width:600px;">
-                <input type="text" placeholder="Your Full Name" required style="padding:12px; border:1px solid #ddd; border-radius:6px;">
-                <input type="email" placeholder="Email Address" required style="padding:12px; border:1px solid #ddd; border-radius:6px;">
-                <input type="tel" placeholder="Phone Number" required style="padding:12px; border:1px solid #ddd; border-radius:6px;">
-                <textarea rows="5" placeholder="Tell us about your preferred property location, budget, and requirements..." required style="padding:12px; border:1px solid #ddd; border-radius:6px;"></textarea>
+            <form onsubmit="handleContactInquiry(event)" style="display:grid; gap:15px; max-width:600px;">
+                <input type="text" id="inqName" placeholder="Your Full Name" required style="padding:12px; border:1px solid #ddd; border-radius:6px;">
+                <input type="email" id="inqEmail" placeholder="Email Address" required style="padding:12px; border:1px solid #ddd; border-radius:6px;">
+                <input type="tel" id="inqPhone" placeholder="Phone Number" required style="padding:12px; border:1px solid #ddd; border-radius:6px;">
+                <select id="inqType" style="padding:12px; border:1px solid #ddd; border-radius:6px;" required>
+                    <option value="Mortgage & Bank Financing">Mortgage & Financing Options Inquiry</option>
+                    <option value="Payment Plan Request">Payment Plan / Installments Request</option>
+                    <option value="General Property Inquiries">General Property Inquiries</option>
+                </select>
+                <textarea id="inqMessage" rows="5" placeholder="Tell us about your preferred property location, financing needs, budget, and requirements..." required style="padding:12px; border:1px solid #ddd; border-radius:6px;"></textarea>
                 <button type="submit" class="apply-btn">Submit Inquiry</button>
             </form>
         </div>
@@ -671,9 +737,11 @@ footer {
         <ul class="admin-sidebar-menu">
             <li class="active-admin-tab" onclick="switchAdminTab('revenue')"><i class="fa fa-chart-line"></i> Total Revenue</li>
             <li onclick="switchAdminTab('invoice')"><i class="fa fa-file-contract"></i> Sales & Lease Contracts</li>
+            <li onclick="switchAdminTab('inquiries')"><i class="fa fa-comments"></i> Inquiries Hub</li>
+            <li onclick="switchAdminTab('gallery')"><i class="fa fa-images"></i> Media Gallery</li>
             <li onclick="switchAdminTab('commission')"><i class="fa fa-percentage"></i> Agent Commissions</li>
             <li onclick="switchAdminTab('products')"><i class="fa fa-building"></i> Listings & Discounts</li>
-            <li onclick="switchAdminTab('settings')"><i class="fa fa-sliders-h"></i> Settings</li>
+            <li onclick="switchAdminTab('settings')"><i class="fa fa-users-cog"></i> Staff & Team Settings</li>
         </ul>
     </div>
     
@@ -703,6 +771,46 @@ footer {
             </table>
         </div>
 
+        <!-- INQUIRIES MODULE PANEL -->
+        <div id="panel-inquiries" class="admin-panel-card" style="display: none;">
+            <h2>Inquiries Hub & Lead Management</h2>
+            <p style="color:#666; margin-bottom:15px; font-size:14px;">Centralized hub to process, assign, and respond to incoming client leads and messages.</p>
+            
+            <div style="display: flex; gap: 15px; margin-bottom: 20px; align-items: center;">
+                <label style="font-size: 13px; font-weight: bold;">Filter by Status:</label>
+                <select id="inquiryStatusFilter" onchange="renderAdminTables()" style="padding: 8px 12px; border-radius: 6px; border: 1px solid #ddd; max-width: 200px;">
+                    <option value="All">All Inquiries</option>
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Answered">Answered</option>
+                    <option value="Archived">Archived</option>
+                </select>
+            </div>
+
+            <table class="admin-data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Client Details</th>
+                        <th>Message</th>
+                        <th>Assigned Salesperson</th>
+                        <th>Status</th>
+                        <th>Response / Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="adminInquiriesTableBody"></tbody>
+            </table>
+        </div>
+
+        <!-- GALLERY MODULE PANEL -->
+        <div id="panel-gallery" class="admin-panel-card" style="display: none;">
+            <h2>Promotional & Product Media Gallery</h2>
+            <p style="color:#666; margin-bottom:15px; font-size:14px;">Upload, categorize, and control visibility for showcase and marketing media.</p>
+            <button class="apply-btn" style="width: auto; padding: 10px 20px; margin-bottom:15px;" onclick="openAddGalleryModal()">+ Upload Media Asset</button>
+            
+            <div class="gallery-grid-admin" id="adminGalleryGrid"></div>
+        </div>
+
         <div id="panel-commission" class="admin-panel-card" style="display: none;">
             <h2>Agent Sales Commissions</h2>
             <table class="admin-data-table">
@@ -724,31 +832,84 @@ footer {
             </table>
         </div>
 
+        <!-- SETTINGS MODULE PANEL -->
         <div id="panel-settings" class="admin-panel-card" style="display: none;">
-            <h2>Agency Roster & Settings</h2>
+            <h2>Admin & Sales Team Management</h2>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
                 <div>
-                    <h3 style="font-size: 16px; margin-bottom: 15px; color:#e67e22;">Register New Agent</h3>
+                    <h3 style="font-size: 16px; margin-bottom: 15px; color:#e67e22;">Add New Team Member / Salesperson</h3>
                     <form id="addEmployeeForm" style="display: grid; gap: 12px; background: #f9f9f9; padding: 20px; border-radius: 8px;">
                         <input type="text" id="empName" placeholder="Full Name" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
                         <input type="email" id="empEmail" placeholder="Email Address" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
+                        <input type="tel" id="empPhone" placeholder="Phone Number" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
+                        <input type="password" id="empPassword" placeholder="Initial Password / Link" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
                         <select id="empRole" style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-                            <option value="Senior Realtor">Senior Realtor</option>
-                            <option value="Leasing Specialist">Leasing Specialist</option>
+                            <option value="Admin">Admin (Full Control)</option>
+                            <option value="Salesperson" selected>Salesperson (Inquiries & Sales)</option>
                         </select>
                         <input type="number" id="empCommRate" min="0" max="100" value="3" step="0.1" placeholder="Comm Rate %" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-                        <button type="submit" class="apply-btn">Save Agent</button>
+                        <button type="submit" class="apply-btn">Create Staff Account</button>
                     </form>
                 </div>
                 <div>
-                    <h3 style="font-size: 16px; margin-bottom: 15px; color:#e67e22;">Active Real Estate Agents</h3>
+                    <h3 style="font-size: 16px; margin-bottom: 15px; color:#e67e22;">Staff Roster & Access Roles</h3>
                     <table class="admin-data-table">
-                        <thead><tr><th>Name</th><th>Role</th><th>Comm Rate</th></tr></thead>
+                        <thead>
+                            <tr>
+                                <th>Name / Email</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
                         <tbody id="adminEmployeesTableBody"></tbody>
                     </table>
                 </div>
             </div>
         </div>
+    </div>
+</div>
+
+<!-- INQUIRY ANSWER MODAL -->
+<div class="modal" id="inquiryReplyModal">
+    <div class="modal-content" style="max-width: 500px; padding: 30px;">
+        <button class="close-modal" onclick="closeModal('inquiryReplyModal')"><i class="fa fa-times"></i></button>
+        <h3 style="margin-bottom: 15px; text-align: center;">Respond to Inquiry</h3>
+        <form id="inquiryReplyForm" style="display: grid; gap: 12px;">
+            <input type="hidden" id="replyInquiryId">
+            <div>
+                <label style="font-size:12px; color:#666;">Recipient:</label>
+                <div id="replyRecipientText" style="font-weight:bold;"></div>
+            </div>
+            <div>
+                <label style="font-size:12px; color:#666;">Original Query:</label>
+                <div id="replyQueryText" style="font-size:13px; font-style:italic; background:#f9f9f9; padding:8px; border-radius:4px; margin-top:3px;"></div>
+            </div>
+            <textarea id="replyMessageText" rows="5" placeholder="Write response message here... (Auto-triggers email notification to customer)" required style="padding:10px; border:1px solid #ddd; border-radius:6px;"></textarea>
+            <button type="submit" class="apply-btn" style="background:#27ae60;"><i class="fa fa-paper-plane"></i> Send Email Response</button>
+        </form>
+    </div>
+</div>
+
+<!-- ADD GALLERY MEDIA MODAL -->
+<div class="modal" id="addGalleryModal">
+    <div class="modal-content" style="max-width: 500px; padding: 30px;">
+        <button class="close-modal" onclick="closeModal('addGalleryModal')"><i class="fa fa-times"></i></button>
+        <h3 style="margin-bottom: 20px; text-align: center;">Upload Gallery Media Asset</h3>
+        <form id="addGalleryForm" style="display: grid; gap: 12px;">
+            <input type="text" id="galTitle" placeholder="Asset Title" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
+            <input type="url" id="galUrl" placeholder="Image URL (Or bulk comma-separated URLs)" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
+            <select id="galCategory" style="padding:10px; border:1px solid #ddd; border-radius:6px;">
+                <option value="Product Showcase">Product Showcase</option>
+                <option value="Events">Events</option>
+                <option value="Recent Projects">Recent Projects</option>
+            </select>
+            <select id="galStatus" style="padding:10px; border:1px solid #ddd; border-radius:6px;">
+                <option value="published">Published (Public)</option>
+                <option value="draft">Draft (Hidden)</option>
+            </select>
+            <button type="submit" class="apply-btn" style="background:#e67e22;">Save Asset</button>
+        </form>
     </div>
 </div>
 
@@ -801,7 +962,10 @@ footer {
     <div class="modal-content">
         <button class="close-modal" onclick="closeModal('itemModal')"><i class="fa fa-times"></i></button>
         <div class="modal-gallery">
-            <div class="main-image"><img id="modalMainImage" src=""></div>
+            <div>
+                <div class="main-image"><img id="modalMainImage" src=""></div>
+                <div class="gallery-thumbnails" id="modalThumbnails"></div>
+            </div>
             <div>
                 <h2 id="modalTitle"></h2>
                 <div class="location-text" id="modalLocation"></div>
@@ -885,7 +1049,8 @@ footer {
             <input type="number" id="addProdPrice" placeholder="Price (KSh)" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
             <input type="number" id="addProdBeds" placeholder="Bedrooms count" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
             <input type="number" id="addProdDiscount" min="0" max="100" value="0" placeholder="Discount % (Optional)" style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-            <input type="url" id="addProdImage" placeholder="Image URL" style="padding:10px; border:1px solid #ddd; border-radius:6px;">
+            <input type="url" id="addProdImage" placeholder="Primary Image URL" style="padding:10px; border:1px solid #ddd; border-radius:6px;" required>
+            <input type="text" id="addProdGallery" placeholder="Additional Gallery Image URLs (comma-separated)" style="padding:10px; border:1px solid #ddd; border-radius:6px;">
             <button type="submit" class="apply-btn" style="background:#e67e22;">Publish Listing</button>
         </form>
     </div>
@@ -1026,14 +1191,47 @@ const products = [
     { id: 100, name: "Penthouse Luxury Suite", purpose: "For Rent", category: "Apartment", location: "Westlands, Nairobi", bedrooms: 3, rating: 5, basePrice: 280000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1000"] }
 ];
 
-const employees = [
-    { name: "Sarah Wanjiku", email: "sarah@havenrealestate.com", role: "Senior Realtor", rate: 3.0 },
-    { name: "Michael Ochieng", email: "michael@havenrealestate.com", role: "Leasing Specialist", rate: 2.5 }
+
+let employees = [
+    { id: 101, name: "Sarah Wanjiku", email: "sarah@havenrealestate.com", phone: "+254711000111", role: "Salesperson", rate: 3.0, status: "active", created_at: "2026-01-15" },
+    { id: 102, name: "Michael Ochieng", email: "michael@havenrealestate.com", phone: "+254722000222", role: "Salesperson", rate: 2.5, status: "active", created_at: "2026-02-01" },
+    { id: 100, name: "Main Admin", email: "admin@haven.com", phone: "+254700000000", role: "Admin", rate: 5.0, status: "active", created_at: "2026-01-01" }
 ];
 
 let invoices = [
     { id: "RE-9001", customer: "James Kariuki", product: "Luxury 3-Bed Apartment (Rent)", salesRep: "Sarah Wanjiku", amount: 120000, status: "Paid" },
     { id: "RE-9002", customer: "Grace Mutua", product: "Modern 4-Bed Villa (Sale)", salesRep: "Michael Ochieng", amount: 42750000, status: "Pending Escrow" }
+];
+
+let inquiriesList = [
+    {
+        id: "INQ-201",
+        customer_name: "David Kimani",
+        customer_email: "david@gmail.com",
+        phone: "0712345678",
+        message: "Inquiring about KCB Bank mortgage options for Villa #2 in Karen.",
+        status: "Pending",
+        assigned_to: 101,
+        response_message: "",
+        answered_at: null
+    },
+    {
+        id: "INQ-202",
+        customer_name: "Anita Cherono",
+        customer_email: "anita@yahoo.com",
+        phone: "0723456789",
+        message: "When can I schedule a tour for the Cozy Studio Apartment in Westlands?",
+        status: "Answered",
+        assigned_to: 102,
+        response_message: "Hello Anita, we have tours open on Tuesdays and Thursdays at 10 AM.",
+        answered_at: "2026-07-22 14:30"
+    }
+];
+
+let galleryMedia = [
+    { id: 1, title: "Modern Luxury Kitchen", image_url: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=1000", category: "Product Showcase", status: "published", created_at: "2026-06-01" },
+    { id: 2, title: "Annual Property Expo 2026", image_url: "https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=1000", category: "Events", status: "published", created_at: "2026-06-15" },
+    { id: 3, title: "Karen Villa Handover Project", image_url: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000", category: "Recent Projects", status: "draft", created_at: "2026-07-02" }
 ];
 
 let cart = [];
@@ -1074,7 +1272,7 @@ function renderProducts(list){
                 </div>
                 <div class="card-buttons">
                     <button class="add-cart-btn" onclick="addToCart(${item.id})"><i class="fa fa-heart"></i> Save</button>
-                    <button class="view-btn" onclick="openModal(${item.id})">Details</button>
+                    <button class="view-btn" onclick="openModal(${item.id})">Details & Gallery</button>
                 </div>
             </div>
         </div>`;
@@ -1140,7 +1338,18 @@ function showPage(page, navElement) {
 function openModal(id){
     const item = products.find(p => p.id === id);
     document.getElementById("itemModal").style.display = "flex";
-    document.getElementById("modalMainImage").src = item.images[0];
+    
+    const mainImg = document.getElementById("modalMainImage");
+    mainImg.src = item.images[0];
+    
+    const thumbsContainer = document.getElementById("modalThumbnails");
+    thumbsContainer.innerHTML = "";
+    item.images.forEach((imgSrc, idx) => {
+        thumbsContainer.innerHTML += `
+            <img src="${imgSrc}" class="gallery-thumb ${idx === 0 ? 'active-thumb' : ''}" onclick="switchGalleryImg('${imgSrc}', this)">
+        `;
+    });
+
     document.getElementById("modalTitle").innerText = item.name;
     document.getElementById("modalLocation").innerHTML = `<i class="fa fa-map-marker-alt"></i> ${item.location}`;
     document.getElementById("modalStars").innerText = '★'.repeat(item.rating) + '☆'.repeat(5 - item.rating);
@@ -1178,6 +1387,12 @@ function openModal(id){
     }
 }
 
+function switchGalleryImg(imgSrc, thumbEl) {
+    document.getElementById("modalMainImage").src = imgSrc;
+    document.querySelectorAll(".gallery-thumb").forEach(el => el.classList.remove("active-thumb"));
+    thumbEl.classList.add("active-thumb");
+}
+
 function closeModal(id){ document.getElementById(id).style.display = "none"; }
 
 function addToCart(id) {
@@ -1196,7 +1411,6 @@ function updateCartUI() {
     let total = 0;
     cart.forEach((item, idx) => {
         const effPrice = getEffectivePrice(item);
-    
         const holdingFee = item.purpose === "For Rent" ? effPrice : Math.round(effPrice * 0.05);
         total += holdingFee;
         cartList.innerHTML += `
@@ -1245,6 +1459,20 @@ function selectPayment(method) {
 function processPayment(e) {
     e.preventDefault();
     if(cart.length === 0) { alert("No saved properties to reserve!"); return; }
+    
+    const propertyNames = cart.map(c => c.name).join(", ");
+    inquiriesList.push({
+        id: "INQ-" + (200 + inquiriesList.length + 1),
+        customer_name: "Web Deposit Client",
+        customer_email: "client@reservation.com",
+        phone: selectedPaymentMethod === 'mpesa' ? document.getElementById("mpesaPhone").value || "N/A" : "Card Client",
+        message: `Down-payment Reservation placed via ${selectedPaymentMethod.toUpperCase()} for: ${propertyNames}`,
+        status: "Pending",
+        assigned_to: null,
+        response_message: "",
+        answered_at: null
+    });
+
     if(selectedPaymentMethod === 'mpesa') {
         alert("M-Pesa payment prompt sent. Please confirm PIN to place holding deposit.");
     } else {
@@ -1253,6 +1481,30 @@ function processPayment(e) {
     cart = [];
     updateCartUI();
     closeModal("cartModal");
+}
+
+function handleContactInquiry(e) {
+    e.preventDefault();
+    const name = document.getElementById("inqName").value;
+    const email = document.getElementById("inqEmail").value;
+    const phone = document.getElementById("inqPhone").value;
+    const category = document.getElementById("inqType").value;
+    const details = document.getElementById("inqMessage").value;
+
+    inquiriesList.push({
+        id: "INQ-" + (200 + inquiriesList.length + 1),
+        customer_name: name,
+        customer_email: email,
+        phone: phone,
+        message: `[${category}] ${details}`,
+        status: "Pending",
+        assigned_to: null,
+        response_message: "",
+        answered_at: null
+    });
+
+    alert("Inquiry submitted! A salesperson will follow up shortly.");
+    e.target.reset();
 }
 
 document.getElementById("mainLogo").addEventListener("click", () => {
@@ -1264,7 +1516,7 @@ document.getElementById("adminLoginForm").addEventListener("submit", (e) => {
     const email = document.getElementById("adminEmail").value;
     const pwd = document.getElementById("adminPassword").value;
 
-    if(email === "adminacaciabooks@gmail.com" && pwd === "admin123") {
+    if((email === "adminacaciabooks@gmail.com" || email === "admin@haven.com") && pwd === "admin123") {
         closeModal("adminLoginModal");
         activateAdminDashboard();
     } else { 
@@ -1288,7 +1540,9 @@ function switchAdminTab(tab) {
     event.currentTarget.classList.add('active-admin-tab');
 }
 
+
 function renderAdminTables() {
+    // 1. REVENUE & CONTRACTS
     const invTable = document.getElementById("adminInvoiceTableBody");
     invTable.innerHTML = "";
     let grossSales = 0;
@@ -1312,6 +1566,64 @@ function renderAdminTables() {
 
     document.getElementById("revenueGrossSales").innerText = "KSh " + grossSales.toLocaleString();
 
+  
+    const inqFilter = document.getElementById("inquiryStatusFilter") ? document.getElementById("inquiryStatusFilter").value : "All";
+    const inqTable = document.getElementById("adminInquiriesTableBody");
+    inqTable.innerHTML = "";
+
+    const filteredInquiries = inquiriesList.filter(inq => inqFilter === "All" || inq.status === inqFilter);
+
+    filteredInquiries.forEach((inq) => {
+        const salesOptions = employees.map(emp => 
+            `<option value="${emp.id}" ${inq.assigned_to == emp.id ? 'selected' : ''}>${emp.name} (${emp.role})</option>`
+        ).join("");
+
+        let statusClass = "status-pending";
+        if(inq.status === "Answered") statusClass = "status-success";
+        if(inq.status === "In Progress") statusClass = "status-info";
+        if(inq.status === "Archived") statusClass = "status-danger";
+
+        inqTable.innerHTML += `
+        <tr>
+            <td><b>${inq.id}</b></td>
+            <td><b>${inq.customer_name}</b><br><small style="color:#666;">${inq.customer_email}<br>${inq.phone}</small></td>
+            <td style="max-width:200px;"><small>${inq.message}</small>
+                ${inq.response_message ? `<div style="margin-top:5px; padding:4px; background:#e8f0fe; border-radius:4px; font-size:11px;"><b>Reply:</b> ${inq.response_message}</div>` : ''}
+            </td>
+            <td>
+                <select onchange="assignInquiry('${inq.id}', this.value)" style="padding:4px; border-radius:4px; font-size:12px;">
+                    <option value="">Unassigned</option>
+                    ${salesOptions}
+                </select>
+            </td>
+            <td><span class="status-badge ${statusClass}">${inq.status}</span></td>
+            <td>
+                <button class="action-btn btn-approve" onclick="openReplyInquiryModal('${inq.id}')"><i class="fa fa-reply"></i> Respond</button>
+                <button class="action-btn btn-delete" onclick="archiveInquiry('${inq.id}')"><i class="fa fa-archive"></i> Archive</button>
+            </td>
+        </tr>`;
+    });
+
+    
+    const galGrid = document.getElementById("adminGalleryGrid");
+    galGrid.innerHTML = "";
+    galleryMedia.forEach(media => {
+        galGrid.innerHTML += `
+        <div class="gallery-card-admin">
+            <span class="status-badge ${media.status === 'published' ? 'status-success' : 'status-pending'}" style="position:absolute; top:8px; right:8px; z-index:2;">${media.status}</span>
+            <img src="${media.image_url}">
+            <div class="info">
+                <h4>${media.title}</h4>
+                <div style="font-size:11px; color:#e67e22; font-weight:bold;">${media.category}</div>
+                <div style="margin-top:8px; display:flex; justify-content:space-between; align-items:center;">
+                    <button class="action-btn btn-edit" onclick="toggleGalleryStatus(${media.id})"><i class="fa fa-eye"></i> Toggle Status</button>
+                    <button class="action-btn btn-delete" onclick="deleteGalleryItem(${media.id})"><i class="fa fa-trash"></i></button>
+                </div>
+            </div>
+        </div>`;
+    });
+
+   
     const prodTable = document.getElementById("adminProductsTableBody");
     prodTable.innerHTML = "";
     products.forEach(p => {
@@ -1330,6 +1642,7 @@ function renderAdminTables() {
         </tr>`;
     });
 
+  
     const empTable = document.getElementById("adminEmployeesTableBody");
     const commTable = document.getElementById("adminCommissionTableBody");
     empTable.innerHTML = ""; commTable.innerHTML = "";
@@ -1342,11 +1655,145 @@ function renderAdminTables() {
         const commissionEarned = (salesVolume * e.rate) / 100;
         totalComm += commissionEarned;
 
-        empTable.innerHTML += `<tr><td><b>${e.name}</b></td><td>${e.role}</td><td>${e.rate}%</td></tr>`;
+        empTable.innerHTML += `
+        <tr>
+            <td><b>${e.name}</b><br><small style="color:#666;">${e.email}</small></td>
+            <td><span class="status-badge status-info">${e.role}</span></td>
+            <td><span class="status-badge ${e.status === 'active' ? 'status-success' : 'status-danger'}">${e.status}</span></td>
+            <td>
+                <button class="action-btn btn-edit" onclick="toggleEmployeeStatus(${e.id})"><i class="fa fa-power-off"></i> Toggle Status</button>
+            </td>
+        </tr>`;
+
         commTable.innerHTML += `<tr><td><b>${e.name}</b></td><td>${e.role}</td><td>KSh ${salesVolume.toLocaleString()}</td><td>${e.rate}%</td><td style="color:#137333; font-weight:bold;">KSh ${commissionEarned.toLocaleString()}</td></tr>`;
     });
 
     document.getElementById("revenueCommissionsPaid").innerText = "KSh " + totalComm.toLocaleString();
+}
+
+function assignInquiry(inqId, salespersonId) {
+    const inq = inquiriesList.find(i => i.id === inqId);
+    if(inq) {
+        inq.assigned_to = salespersonId ? parseInt(salespersonId) : null;
+        if(inq.status === "Pending" && salespersonId) inq.status = "In Progress";
+        renderAdminTables();
+        alert(`Inquiry ${inqId} assigned successfully!`);
+    }
+}
+
+function archiveInquiry(inqId) {
+    const inq = inquiriesList.find(i => i.id === inqId);
+    if(inq) {
+        inq.status = "Archived";
+        renderAdminTables();
+    }
+}
+
+function openReplyInquiryModal(inqId) {
+    const inq = inquiriesList.find(i => i.id === inqId);
+    if(!inq) return;
+
+    document.getElementById("replyInquiryId").value = inq.id;
+    document.getElementById("replyRecipientText").innerText = `${inq.customer_name} (${inq.customer_email})`;
+    document.getElementById("replyQueryText").innerText = `"${inq.message}"`;
+    document.getElementById("replyMessageText").value = inq.response_message || "";
+    document.getElementById("inquiryReplyModal").style.display = "flex";
+}
+
+document.getElementById("inquiryReplyForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const inqId = document.getElementById("replyInquiryId").value;
+    const responseMsg = document.getElementById("replyMessageText").value;
+
+    const inq = inquiriesList.find(i => i.id === inqId);
+    if(inq) {
+        inq.response_message = responseMsg;
+        inq.status = "Answered";
+        inq.answered_at = new Date().toISOString().replace('T', ' ').substring(0, 16);
+        alert(`Automatic email response triggered and sent to ${inq.customer_email}!`);
+    }
+
+    renderAdminTables();
+    closeModal("inquiryReplyModal");
+});
+
+function openAddGalleryModal() {
+    document.getElementById("addGalleryModal").style.display = "flex";
+}
+
+document.getElementById("addGalleryForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const title = document.getElementById("galTitle").value;
+    const urlStr = document.getElementById("galUrl").value;
+    const category = document.getElementById("galCategory").value;
+    const status = document.getElementById("galStatus").value;
+
+    const urls = urlStr.split(",").map(u => u.trim());
+    urls.forEach((u) => {
+        if(u) {
+            galleryMedia.unshift({
+                id: galleryMedia.length + 1,
+                title: title,
+                image_url: u,
+                category: category,
+                status: status,
+                created_at: new Date().toISOString().substring(0, 10)
+            });
+        }
+    });
+
+    renderAdminTables();
+    closeModal("addGalleryModal");
+    e.target.reset();
+    alert("Gallery media asset(s) uploaded successfully!");
+});
+
+function toggleGalleryStatus(id) {
+    const media = galleryMedia.find(m => m.id === id);
+    if(media) {
+        media.status = media.status === "published" ? "draft" : "published";
+        renderAdminTables();
+    }
+}
+
+function deleteGalleryItem(id) {
+    if(confirm("Delete gallery media item?")) {
+        galleryMedia = galleryMedia.filter(m => m.id !== id);
+        renderAdminTables();
+    }
+}
+
+
+document.getElementById("addEmployeeForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("empName").value;
+    const email = document.getElementById("empEmail").value;
+    const phone = document.getElementById("empPhone").value;
+    const role = document.getElementById("empRole").value;
+    const rate = parseFloat(document.getElementById("empCommRate").value);
+
+    employees.push({
+        id: 100 + employees.length + 1,
+        name: name,
+        email: email,
+        phone: phone,
+        role: role,
+        rate: rate,
+        status: "active",
+        created_at: new Date().toISOString().substring(0, 10)
+    });
+
+    renderAdminTables();
+    e.target.reset();
+    alert(`Account for ${name} (${role}) created successfully!`);
+});
+
+function toggleEmployeeStatus(empId) {
+    const emp = employees.find(e => e.id === empId);
+    if(emp) {
+        emp.status = emp.status === "active" ? "inactive" : "active";
+        renderAdminTables();
+    }
 }
 
 function openDiscountModal(id) {
@@ -1404,63 +1851,96 @@ function deleteInvoice(id) {
 document.getElementById("invoiceForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const id = document.getElementById("invId").value;
-    const customer = document.getElementById("invCustomer").value;
-    const product = document.getElementById("invProduct").value;
-    const salesRep = document.getElementById("invSalesRep").value;
-    const amount = parseFloat(document.getElementById("invAmount").value);
+    const cust = document.getElementById("invCustomer").value;
+    const prod = document.getElementById("invProduct").value;
+    const rep = document.getElementById("invSalesRep").value;
+    const amt = parseFloat(document.getElementById("invAmount").value);
     const status = document.getElementById("invStatus").value;
 
     if(id) {
-        const index = invoices.findIndex(i => i.id === id);
-        if(index !== -1) { invoices[index] = { id, customer, product, salesRep, amount, status }; }
+        const inv = invoices.find(i => i.id === id);
+        if(inv) {
+            inv.customer = cust;
+            inv.product = prod;
+            inv.salesRep = rep;
+            inv.amount = amt;
+            inv.status = status;
+        }
     } else {
-        const newId = `RE-${9000 + invoices.length + 1}`;
-        invoices.push({ id: newId, customer, product, salesRep, amount, status });
+        invoices.push({
+            id: "RE-" + (9000 + invoices.length + 1),
+            customer: cust,
+            product: prod,
+            salesRep: rep,
+            amount: amt,
+            status: status
+        });
     }
 
     renderAdminTables();
     closeModal("invoiceModal");
 });
 
-function openAddProductModal(){ document.getElementById("addProductModal").style.display = "flex"; }
+function openAddProductModal() {
+    document.getElementById("addProductModal").style.display = "flex";
+}
 
 document.getElementById("addProductForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const name = document.getElementById("addProdName").value;
     const purpose = document.getElementById("addProdPurpose").value;
-    const cat = document.getElementById("addProdCat").value;
-    const loc = document.getElementById("addProdLoc").value;
-    const basePrice = parseFloat(document.getElementById("addProdPrice").value);
-    const bedrooms = parseInt(document.getElementById("addProdBeds").value) || 0;
+    const category = document.getElementById("addProdCat").value;
+    const location = document.getElementById("addProdLoc").value;
+    const price = parseFloat(document.getElementById("addProdPrice").value);
+    const beds = parseInt(document.getElementById("addProdBeds").value);
     const discount = parseFloat(document.getElementById("addProdDiscount").value) || 0;
-    const img = document.getElementById("addProdImage").value || "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000";
+    const mainImg = document.getElementById("addProdImage").value;
+    const galleryStr = document.getElementById("addProdGallery").value;
 
-    const newId = products.length + 1;
-    products.push({ id: newId, name, purpose, category: cat, location: loc, bedrooms, rating: 5, basePrice, discount, inStock: true, images: [img] });
+    let galleryArr = [mainImg];
+    if (galleryStr.trim() !== "") {
+        galleryArr = galleryArr.concat(galleryStr.split(",").map(url => url.trim()));
+    }
+
+    products.unshift({
+        id: products.length + 1,
+        name: name,
+        purpose: purpose,
+        category: category,
+        location: location,
+        bedrooms: beds,
+        rating: 5,
+        basePrice: price,
+        discount: discount,
+        inStock: true,
+        images: galleryArr
+    });
+
     renderProducts(products);
     renderAdminTables();
     closeModal("addProductModal");
+    alert("New property published successfully!");
 });
 
 function applyFilters() {
-    const kw = document.getElementById("filterKeyword").value.toLowerCase();
+    const keyword = document.getElementById("filterKeyword").value.toLowerCase();
     const purpose = document.getElementById("filterPurpose").value;
-    const cat = document.getElementById("filterCategory").value;
+    const category = document.getElementById("filterCategory").value;
     const minPrice = parseFloat(document.getElementById("filterMinPrice").value) || 0;
     const maxPrice = parseFloat(document.getElementById("filterMaxPrice").value) || Infinity;
-    const minBeds = document.getElementById("filterBedrooms").value;
+    const bedrooms = document.getElementById("filterBedrooms").value;
     const inStockOnly = document.getElementById("filterInStockOnly").checked;
 
     const filtered = products.filter(p => {
         const eff = getEffectivePrice(p);
-        const matchesKw = p.name.toLowerCase().includes(kw) || p.location.toLowerCase().includes(kw);
-        const matchesPurpose = purpose === "All" || p.purpose === purpose;
-        const matchesCat = cat === "All" || p.category === cat;
-        const matchesPrice = eff >= minPrice && eff <= maxPrice;
-        const matchesBeds = minBeds === "All" || p.bedrooms >= parseInt(minBeds);
-        const matchesStock = !inStockOnly || p.inStock;
+        const matchKeyword = p.name.toLowerCase().includes(keyword) || p.location.toLowerCase().includes(keyword);
+        const matchPurpose = purpose === "All" || p.purpose === purpose;
+        const matchCat = category === "All" || p.category === category;
+        const matchPrice = eff >= minPrice && eff <= maxPrice;
+        const matchBeds = bedrooms === "All" || p.bedrooms >= parseInt(bedrooms);
+        const matchStock = !inStockOnly || p.inStock;
 
-        return matchesKw && matchesPurpose && matchesCat && matchesPrice && matchesBeds && matchesStock;
+        return matchKeyword && matchPurpose && matchCat && matchPrice && matchBeds && matchStock;
     });
 
     renderProducts(filtered);
@@ -1478,12 +1958,13 @@ function resetFilters() {
 }
 
 function topSearch() {
-    const val = document.getElementById("topSearchBar").value.toLowerCase();
-    const filtered = products.filter(p => p.name.toLowerCase().includes(val) || p.location.toLowerCase().includes(val));
+    const q = document.getElementById("topSearchBar").value.toLowerCase();
+    const filtered = products.filter(p => p.name.toLowerCase().includes(q) || p.location.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
     renderProducts(filtered);
 }
 
 renderProducts(products);
 </script>
+
 </body>
 </html>
