@@ -51,7 +51,7 @@
                         <button onclick="switchNav('browse')" id="nav-browse" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium bg-forest-800/90 text-white shadow-xs transition-all">
                             <span class="flex items-center gap-3">
                                 <i data-lucide="map-pin" class="w-4 h-4 text-amber-400"></i>
-                                Browse Land
+                                Browse Properties
                             </span>
                             <span id="nav-total-badge" class="text-xs bg-forest-950/80 text-forest-200 px-2 py-0.5 rounded-full">8</span>
                         </button>
@@ -114,7 +114,7 @@
                                 <option value="Oregon">Willamette & Deschutes, OR</option>
                                 <option value="Colorado">San Juan & Routt County, CO</option>
                                 <option value="Tennessee">Cumberland Plateau, TN</option>
-                                <option value="Kenya">Rift Valley & Nanyuki, KE</option>
+                                <option value="Kenya">Kenya (all counties)</option>
                             </select>
                             <i data-lucide="chevron-down" class="w-4 h-4 text-forest-400 absolute right-3 top-3 pointer-events-none"></i>
                         </div>
@@ -254,6 +254,9 @@
                 
                 <!-- VIEW 1: BROWSE / SAVED LAND -->
                 <div id="view-listings">
+                    <!-- Category grid -->
+                    <div id="category-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-6"></div>
+
                     <!-- Sub-header Summary & Active Filter Chips -->
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
                         <div>
@@ -344,7 +347,7 @@
                         <div class="w-14 h-14 rounded-2xl bg-sand-100 text-forest-700 flex items-center justify-center mx-auto mb-4">
                             <i data-lucide="trees" class="w-7 h-7"></i>
                         </div>
-                        <h3 class="font-display font-bold text-xl text-forest-950">No matching acreage parcels found</h3>
+                        <h3 class="font-display font-bold text-xl text-forest-950">No matching properties found</h3>
                         <p class="text-sm text-stone-500 max-w-md mx-auto mt-1.5">Try expanding your minimum acreage slider, adjusting your price ceiling, or clearing utility filters.</p>
                         <button onclick="resetFilters()" class="mt-5 px-5 py-2.5 bg-forest-800 hover:bg-forest-900 text-white text-sm font-semibold rounded-xl transition-colors">
                             Reset All Filters
@@ -506,7 +509,7 @@
 
                     <!-- Description -->
                     <div>
-                        <h3 class="font-display font-bold text-lg text-forest-950 mb-2">Land & Boundary Overview</h3>
+                        <h3 class="font-display font-bold text-lg text-forest-950 mb-2">Overview</h3>
                         <p id="modal-desc" class="text-sm text-stone-600 leading-relaxed"></p>
                     </div>
 
@@ -524,8 +527,8 @@
                                     <i data-lucide="calculator" class="w-4 h-4"></i>
                                 </div>
                                 <div>
-                                    <h4 class="font-display font-bold text-base text-forest-950">Land & Acreage Payment Estimator</h4>
-                                    <p class="text-xs text-stone-500">Estimate monthly payments for raw or improved land loans</p>
+                                    <h4 class="font-display font-bold text-base text-forest-950">Payment Estimator</h4>
+                                    <p class="text-xs text-stone-500">Estimate monthly loan payments</p>
                                 </div>
                             </div>
                             <div class="text-right">
@@ -600,7 +603,7 @@
 
                             <button type="submit" class="w-full py-3 px-4 bg-forest-800 hover:bg-forest-900 text-white font-semibold text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
                                 <i data-lucide="calendar-check" class="w-4 h-4 text-amber-400"></i>
-                                <span>Send Parcel Inquiry</span>
+                                <span>Send Inquiry</span>
                             </button>
                         </form>
                     </div>

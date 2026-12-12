@@ -179,6 +179,14 @@ let properties = [
 // --- APPLICATION STATE ---
 let savedIds = new Set([1, 3]); // Pre-save 2 items for immediate demo interactivity
 let activeUtilityFilters = new Set();
+let currentCategory = 'all';
+const CATEGORIES = {
+    all: { label: 'All Properties', icon: '🗂️', heading: 'All Properties', subheading: 'Land, houses for sale and rent, warehouses and godowns.' },
+    land: { label: 'Land & Acreage', icon: '🌳', heading: 'Available Acreage & Ranches', subheading: 'Verified land tracts with surveyed boundaries, mineral rights data, and soil profiles.' },
+    'house-sale': { label: 'Houses for Sale', icon: '🏡', heading: 'Houses for Sale', subheading: 'Villas, townhouses, bungalows and maisonettes.', priceNote: 'For sale', pin: 'Sale' },
+    'house-rent': { label: 'Houses for Rent', icon: '🔑', heading: 'Houses for Rent', subheading: 'Apartments and family homes, priced per month.', priceNote: 'per month', pin: 'Rent' },
+    warehouse: { label: 'Warehouses / Godowns', icon: '🏭', heading: 'Warehouses & Godowns', subheading: 'Storage and industrial space with loading access.', priceNote: 'For sale', pin: 'Godown' }
+};
 let currentNav = 'browse'; // 'browse' | 'saved' | 'insights'
 let currentViewMode = 'grid'; // 'grid' | 'split'
 let activeModalPropertyId = null;
@@ -294,6 +302,8 @@ function toggleUtilityFilter(btn, utility) {
 }
 
 function resetFilters() {
+    currentCategory = 'all';
+    renderCategoryGrid();
     document.getElementById('search-input').value = '';
     document.getElementById('filter-location').value = 'all';
     document.getElementById('filter-acreage').value = 0;
@@ -323,9 +333,11 @@ function applyFilters() {
     let filtered = properties.filter(p => {
         if (currentNav === 'saved' && !savedIds.has(p.id)) return false;
         if (region !== 'all' && p.region !== region) return false;
-        if (p.acres < minAcres) return false;
+        if (currentCategory !== 'all' && categoryOf(p) !== currentCategory) return false;
+        if (isLand(p) && p.acres < minAcres) return false;
+        if (!isLand(p) && minAcres > 0) return false;
         if (p.price < minPrice || p.price > maxPrice) return false;
-        if (!checkedTypes.includes(p.type)) return false;
+        if (isLand(p) && !checkedTypes.includes(p.type)) return false;
 
         // Utility filter check (must have all selected utility pills)
         for (let util of activeUtilityFilters) {
@@ -346,7 +358,7 @@ function applyFilters() {
         if (sortBy === 'price-asc') return a.price - b.price;
         if (sortBy === 'price-desc') return b.price - a.price;
         if (sortBy === 'acres-desc') return b.acres - a.acres;
-        if (sortBy === 'ppa-asc') return (a.price / a.acres) - (b.price / b.acres);
+        if (sortBy === 'ppa-asc') return (isLand(a) ? a.price / a.acres : Infinity) - (isLand(b) ? b.price / b.acres : Infinity) || 0;
         return b.dateAdded - a.dateAdded; // newest
     });
 
@@ -379,13 +391,13 @@ function renderProperties(list) {
             <article class="group bg-white rounded-2xl border border-sand-300/90 overflow-hidden shadow-2xs hover:shadow-xl hover:border-forest-300 transition-all duration-300 flex flex-col">
                 <!-- Card Image Container -->
                 <div class="relative h-56 overflow-hidden bg-forest-900 cursor-pointer" onclick="openDetailModal(${p.id})">
-                    <img src="${p.image}" alt="${p.title}" loading="lazy" onerror="this.src='https://placehold.co/800x500/1f3d30/ffffff?text=${p.acres}+Acres'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <img src="${p.image}" alt="${p.title}" loading="lazy" onerror="this.src='https://placehold.co/800x500/1f3d30/ffffff?text=Photo'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/20"></div>
                     
                     <!-- Top Left Acreage Badge -->
                     <div class="absolute top-3.5 left-3.5 flex items-center gap-1.5">
                         <span class="px-3 py-1 rounded-full bg-amber-400 text-forest-950 font-display font-bold text-xs shadow-md">
-                            ${p.acres} Acres
+                            ${sizeLabel(p)}
                         </span>
                         <span class="px-2.5 py-1 rounded-full bg-forest-950/80 backdrop-blur-xs text-sand-50 font-medium text-[11px] border border-white/15">
                             ${p.type}
@@ -401,7 +413,7 @@ function renderProperties(list) {
                     <div class="absolute bottom-3 left-3.5 right-3.5 flex items-baseline justify-between text-white">
                         <span class="font-display font-bold text-2xl tracking-tight drop-shadow-xs">${formatCurrency(p.price)}</span>
                         <span class="text-xs font-medium bg-black/50 backdrop-blur-xs px-2 py-0.5 rounded-md text-amber-200">
-                            ${formatCurrency(ppa)} / ac
+                            ${isLand(p) ? formatCurrency(ppa) + ' / ac' : CATEGORIES[categoryOf(p)].priceNote}
                         </span>
                     </div>
                 </div>
@@ -453,7 +465,7 @@ function renderMapPins(list) {
     container.innerHTML = list.map(p => `
         <button onclick="openDetailModal(${p.id})" style="left: ${p.mapX}%; top: ${p.mapY}%;" class="pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 group flex flex-col items-center focus:outline-none">
             <div class="px-2.5 py-1 rounded-full bg-amber-400 group-hover:bg-white text-forest-950 font-display font-bold text-xs shadow-lg border-2 border-forest-950 transition-transform group-hover:scale-110 whitespace-nowrap">
-                ${p.acres} Ac · ${formatCurrency(p.price / 1000)}k
+                ${isLand(p) ? p.acres + ' Ac · ' + formatCurrency(p.price / 1000) + 'k' : CATEGORIES[categoryOf(p)].pin + ' · ' + (p.price >= 10000 ? formatCurrency(p.price / 1000) + 'k' : formatCurrency(p.price))}
             </div>
             <div class="w-2.5 h-2.5 rotate-45 bg-amber-400 group-hover:bg-white -mt-1.5 border-r border-b border-forest-950"></div>
         </button>
@@ -461,12 +473,25 @@ function renderMapPins(list) {
 }
 
 function updateSummaryStats(list) {
-    document.getElementById('results-count-pill').textContent = `${list.length} Parcel${list.length === 1 ? '' : 's'}`;
-    const totalAcres = list.reduce((sum, p) => sum + p.acres, 0);
-    const avgPpa = list.length ? list.reduce((sum, p) => sum + (p.price / p.acres), 0) / list.length : 0;
+    const info = CATEGORIES[currentCategory];
+    const count = `${list.length} Listing${list.length === 1 ? '' : 's'}`;
+    document.getElementById('results-count-pill').textContent = count;
 
-    document.getElementById('stat-total-acres').textContent = `${totalAcres.toFixed(1)} Acres`;
-    document.getElementById('stat-avg-ppa').textContent = formatCurrency(avgPpa);
+    const totalEl = document.getElementById('stat-total-acres');
+    const avgEl = document.getElementById('stat-avg-ppa');
+    const average = values => values.length ? values.reduce((a, b) => a + b, 0) / values.length : 0;
+    const landView = currentCategory === 'land';
+
+    totalEl.previousElementSibling.textContent = landView ? 'Total Acreage Shown' : 'Listings Shown';
+    totalEl.textContent = landView ? `${list.reduce((s, p) => s + p.acres, 0).toFixed(1)} Acres` : count;
+    // Sale prices and monthly rents are never averaged together
+    avgEl.previousElementSibling.textContent = landView ? 'Avg. Price / Acre' : currentCategory === 'house-rent' ? 'Avg. Rent / Month' : currentCategory === 'all' ? 'Categories' : 'Avg. Price';
+    avgEl.textContent = currentCategory === 'all' ? String(new Set(list.map(categoryOf)).size) : formatCurrency(average(list.map(p => landView ? p.price / p.acres : p.price)));
+
+    if (currentNav !== 'saved') {
+        document.getElementById('page-heading').textContent = info.heading;
+        document.getElementById('page-subheading').textContent = info.subheading;
+    }
 }
 
 // --- SAVE / FAVORITE LOGIC ---
@@ -514,15 +539,15 @@ function openDetailModal(id) {
     activeModalPropertyId = id;
 
     document.getElementById('modal-img').src = p.image;
-    document.getElementById('modal-acreage-badge').textContent = `${p.acres} Acres`;
+    document.getElementById('modal-acreage-badge').textContent = sizeLabel(p);
     document.getElementById('modal-type-badge').textContent = p.type;
     document.getElementById('modal-parcel-id').textContent = p.apn;
     document.getElementById('modal-title').textContent = p.title;
     document.getElementById('modal-location').querySelector('span').textContent = p.location;
     document.getElementById('modal-price').textContent = formatCurrency(p.price);
-    document.getElementById('modal-ppa').textContent = `${formatCurrency(p.price / p.acres)} / acre`;
+    document.getElementById('modal-ppa').textContent = isLand(p) ? `${formatCurrency(p.price / p.acres)} / acre` : CATEGORIES[categoryOf(p)].priceNote;
 
-    document.getElementById('modal-spec-acres').textContent = `${p.acres.toFixed(2)} Acres`;
+    document.getElementById('modal-spec-acres').textContent = isLand(p) ? `${p.acres.toFixed(2)} Acres` : `${p.area} m²`;
     document.getElementById('modal-spec-zoning').textContent = p.zoning;
     document.getElementById('modal-spec-topo').textContent = p.topography;
     document.getElementById('modal-spec-elev').textContent = p.elevation;
@@ -537,6 +562,7 @@ function openDetailModal(id) {
 
     updateModalSaveButton(id);
     recalculateLoan();
+    setModalLabels(p);
 
     document.getElementById('detail-modal').classList.remove('hidden');
     document.body.classList.add('overflow-hidden');
@@ -782,3 +808,64 @@ function usdFromInput(id) {
 
     document.addEventListener('DOMContentLoaded', refresh);
 })();
+
+// --- PROPERTY CATEGORIES ---
+function categoryOf(p) { return p.category || 'land'; }
+function isLand(p) { return categoryOf(p) === 'land'; }
+function sizeLabel(p) {
+    if (isLand(p)) return `${p.acres} Acres`;
+    return categoryOf(p) === 'warehouse' ? `${p.area} m²` : `${p.beds} Bed`;
+}
+function setCategory(key) {
+    currentCategory = key;
+    renderCategoryGrid();
+    if (currentNav === 'insights') switchNav('browse');
+    else applyFilters();
+}
+function renderCategoryGrid() {
+    document.getElementById('category-grid').innerHTML = Object.entries(CATEGORIES).map(([key, c]) => {
+        const total = key === 'all' ? properties.length : properties.filter(p => categoryOf(p) === key).length;
+        const active = key === currentCategory;
+        return `
+            <button type="button" onclick="setCategory('${key}')" aria-pressed="${active}" class="text-left rounded-2xl border-2 p-4 transition-all hover:shadow-md ${active ? 'bg-forest-50 border-forest-700' : 'bg-white border-sand-300'}">
+                <span class="flex items-center justify-between">
+                    <span class="text-2xl" aria-hidden="true">${c.icon}</span>
+                    <span class="px-2 py-0.5 rounded-full bg-amber-400 text-forest-950 text-xs font-bold">${total}</span>
+                </span>
+                <span class="block mt-3 text-sm font-bold text-forest-950">${c.label}</span>
+            </button>`;
+    }).join('');
+}
+function setModalLabels(p) {
+    const spec = (id, label) => { document.getElementById(id).previousElementSibling.textContent = label; };
+    const land = isLand(p);
+    spec('modal-spec-acres', land ? 'Total Size' : 'Floor Area');
+    spec('modal-spec-zoning', land ? 'Zoning Code' : 'Use');
+    spec('modal-spec-topo', land ? 'Topography' : categoryOf(p) === 'warehouse' ? 'Loading' : 'Bed / Bath');
+    spec('modal-spec-elev', land ? 'Elevation' : 'Parking');
+    // No loan calculator on rentals
+    document.getElementById('calc-down').closest('.rounded-2xl').classList.toggle('hidden', categoryOf(p) === 'house-rent');
+}
+document.addEventListener('DOMContentLoaded', renderCategoryGrid);
+
+// --- HOUSES AND WAREHOUSES (sample listings: replace with your own) ---
+// Placeholder picture until you set a real photo URL in "image"
+function placeholderPhoto(label, color) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><rect width="800" height="500" fill="${color}"/><text x="400" y="260" fill="#fff" font-family="sans-serif" font-size="34" text-anchor="middle">${label} - add photo</text></svg>`;
+    return 'data:image/svg+xml,' + encodeURIComponent(svg);
+}
+const PHOTO_COLORS = {"house-sale": "#2b5140", "house-rent": "#1d4e6f", "warehouse": "#5b4a2f"};
+[
+    {"id": 101, "category": "house-sale", "apn": "REF #101", "title": "Karen 4-Bedroom Family Villa", "location": "Karen, Nairobi, KE", "region": "Kenya", "acres": 0, "area": 310, "beds": 4, "price": 320000, "type": "House for Sale", "zoning": "Residential", "topography": "4 Bed / 4 Bath", "elevation": "4 cars", "dateAdded": 1, "mapX": 22, "mapY": 58, "features": ["Water Access", "Electricity", "Fenced", "Paved Road"], "description": "Spacious villa on a private garden plot with a study, staff quarter and solar water heating."},
+    {"id": 102, "category": "house-sale", "apn": "REF #102", "title": "Runda Modern Townhouse", "location": "Runda, Nairobi, KE", "region": "Kenya", "acres": 0, "area": 240, "beds": 4, "price": 245000, "type": "House for Sale", "zoning": "Residential", "topography": "4 Bed / 3 Bath", "elevation": "2 cars", "dateAdded": 2, "mapX": 48, "mapY": 22, "features": ["Water Access", "Electricity", "Paved Road"], "description": "Townhouse in a gated court with an open-plan kitchen, balcony and round-the-clock security."},
+    {"id": 103, "category": "house-sale", "apn": "REF #103", "title": "Kikuyu 3-Bedroom Bungalow", "location": "Kikuyu, Kiambu, KE", "region": "Kenya", "acres": 0, "area": 140, "beds": 3, "price": 68000, "type": "House for Sale", "zoning": "Residential", "topography": "3 Bed / 2 Bath", "elevation": "2 cars", "dateAdded": 3, "mapX": 63, "mapY": 47, "features": ["Water Access", "Electricity", "Fenced"], "description": "Well-kept bungalow with a kitchen garden, borehole water and easy access to the main road."},
+    {"id": 104, "category": "house-sale", "apn": "REF #104", "title": "Syokimau 3-Bedroom Maisonette", "location": "Syokimau, Machakos, KE", "region": "Kenya", "acres": 0, "area": 165, "beds": 3, "price": 92000, "type": "House for Sale", "zoning": "Residential", "topography": "3 Bed / 3 Bath", "elevation": "2 cars", "dateAdded": 4, "mapX": 74, "mapY": 66, "features": ["Electricity", "Paved Road", "Owner Financing"], "description": "Maisonette near the commuter rail with a master ensuite and a paved compound."},
+    {"id": 201, "category": "house-rent", "apn": "REF #201", "title": "Kilimani 2-Bedroom Apartment", "location": "Kilimani, Nairobi, KE", "region": "Kenya", "acres": 0, "area": 95, "beds": 2, "price": 650, "type": "House for Rent", "zoning": "Residential", "topography": "2 Bed / 2 Bath", "elevation": "1 car", "dateAdded": 1, "mapX": 35, "mapY": 38, "features": ["Water Access", "Electricity", "Paved Road"], "description": "Bright apartment with lift access, backup generator and a rooftop terrace."},
+    {"id": 202, "category": "house-rent", "apn": "REF #202", "title": "Lavington 4-Bedroom House", "location": "Lavington, Nairobi, KE", "region": "Kenya", "acres": 0, "area": 280, "beds": 4, "price": 1900, "type": "House for Rent", "zoning": "Residential", "topography": "4 Bed / 4 Bath", "elevation": "3 cars", "dateAdded": 2, "mapX": 57, "mapY": 72, "features": ["Water Access", "Electricity", "Fenced", "Paved Road"], "description": "Standalone house with a mature garden, ideal for a family wanting a quiet street."},
+    {"id": 203, "category": "house-rent", "apn": "REF #203", "title": "Ruaka 1-Bedroom Apartment", "location": "Ruaka, Kiambu, KE", "region": "Kenya", "acres": 0, "area": 48, "beds": 1, "price": 220, "type": "House for Rent", "zoning": "Residential", "topography": "1 Bed / 1 Bath", "elevation": "1 car", "dateAdded": 3, "mapX": 18, "mapY": 26, "features": ["Water Access", "Electricity"], "description": "Compact apartment close to shops and public transport, with secure entry."},
+    {"id": 204, "category": "house-rent", "apn": "REF #204", "title": "Nakuru Milimani 3-Bedroom Home", "location": "Milimani, Nakuru, KE", "region": "Kenya", "acres": 0, "area": 150, "beds": 3, "price": 420, "type": "House for Rent", "zoning": "Residential", "topography": "3 Bed / 2 Bath", "elevation": "2 cars", "dateAdded": 4, "mapX": 82, "mapY": 34, "features": ["Water Access", "Electricity", "Fenced"], "description": "Comfortable home in a leafy neighbourhood with a veranda and store room."},
+    {"id": 301, "category": "warehouse", "apn": "REF #301", "title": "Industrial Area Godown", "location": "Industrial Area, Nairobi, KE", "region": "Kenya", "acres": 0, "area": 1200, "beds": 0, "price": 480000, "type": "Warehouse / Godown", "zoning": "Industrial", "topography": "2 roller doors", "elevation": "6 trucks", "dateAdded": 1, "mapX": 41, "mapY": 81, "features": ["Water Access", "Electricity", "Paved Road"], "description": "High-roof godown with three-phase power, loading bay and an office block."},
+    {"id": 302, "category": "warehouse", "apn": "REF #302", "title": "Mombasa Road Logistics Warehouse", "location": "Mombasa Road, Nairobi, KE", "region": "Kenya", "acres": 0, "area": 2800, "beds": 0, "price": 950000, "type": "Warehouse / Godown", "zoning": "Industrial", "topography": "4 dock levellers", "elevation": "12 trucks", "dateAdded": 2, "mapX": 68, "mapY": 17, "features": ["Water Access", "Electricity", "Fenced", "Paved Road"], "description": "Large warehouse with container access, fire hydrants and a gatehouse."},
+    {"id": 303, "category": "warehouse", "apn": "REF #303", "title": "Ruiru Light Industrial Godown", "location": "Ruiru, Kiambu, KE", "region": "Kenya", "acres": 0, "area": 520, "beds": 0, "price": 185000, "type": "Warehouse / Godown", "zoning": "Light Industrial", "topography": "1 roller door", "elevation": "3 trucks", "dateAdded": 3, "mapX": 29, "mapY": 70, "features": ["Electricity", "Paved Road", "Owner Financing"], "description": "Mid-size godown suited to storage or light manufacturing, just off the bypass."},
+    {"id": 304, "category": "warehouse", "apn": "REF #304", "title": "Athi River Storage Godown", "location": "Athi River, Machakos, KE", "region": "Kenya", "acres": 0, "area": 900, "beds": 0, "price": 260000, "type": "Warehouse / Godown", "zoning": "Industrial", "topography": "2 roller doors", "elevation": "5 trucks", "dateAdded": 4, "mapX": 88, "mapY": 55, "features": ["Water Access", "Electricity", "Fenced"], "description": "Secure godown with level concrete floor, wide turning yard and perimeter wall."}
+].forEach(item => properties.push({ ...item, image: placeholderPhoto(item.type, PHOTO_COLORS[item.category]) }));
