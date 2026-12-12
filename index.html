@@ -1,1970 +1,720 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Haven Real Estate & Property Portal</title>
-
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family: 'Cambria', 'Segoe UI', sans-serif;
-}
-
-body{
-    background:#f4f7f6;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-}
-
-.topbar{
-    background:#0f2c59;
-    color:#fff;
-    padding:15px 40px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
-
-.logo{
-    font-size:24px;
-    font-weight:bold;
-    cursor: pointer;
-    user-select: none;
-    color: #e67e22;
-}
-
-.logo span {
-    color: #fff;
-}
-
-.nav{
-    display:flex;
-    gap:15px;
-    align-items: center;
-}
-
-.nav a{
-    color:#fff;
-    text-decoration:none;
-    font-size:14px;
-    display:flex;
-    align-items:center;
-    gap:8px;
-    transition:0.3s;
-    padding: 6px 12px;
-    border-radius: 4px;
-}
-
-.nav a:hover, .nav a.active-nav{
-    color:#fff;
-    background: #e67e22;
-}
-
-.cart-icon-btn {
-    background: #e67e22;
-    color: #fff;
-    border: none;
-    padding: 8px 15px;
-    border-radius: 20px;
-    cursor: pointer;
-    font-weight: bold;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.container{
-    display:flex;
-    gap:25px;
-    padding:30px;
-    flex: 1;
-}
-
-.sidebar{
-    width:280px;
-    background:#fff;
-    padding:20px;
-    border-radius:10px;
-    height:fit-content;
-    box-shadow:0 2px 10px rgba(0,0,0,0.08);
-}
-
-.sidebar h3{
-    margin-bottom:15px;
-    color: #0f2c59;
-    border-bottom: 2px solid #f0f0f0;
-    padding-bottom: 8px;
-}
-
-.filter-group{
-    margin-bottom:15px;
-}
-
-.filter-group label{
-    display:block;
-    margin-bottom:6px;
-    font-size:13px;
-    font-weight: bold;
-    color: #444;
-}
-
-.filter-group input,
-.filter-group select{
-    width:100%;
-    padding:10px;
-    border:1px solid #ddd;
-    border-radius:6px;
-    font-size: 13px;
-}
-
-.price-inputs {
-    display: flex;
-    gap: 8px;
-}
-
-.apply-btn, .clear-btn{
-    width:100%;
-    background:#0f2c59;
-    color:#fff;
-    border:none;
-    padding:12px;
-    border-radius:6px;
-    cursor:pointer;
-    font-weight:bold;
-    margin-bottom: 8px;
-    transition: 0.3s;
-}
-
-.clear-btn { background: #666; }
-.apply-btn:hover{ background:#e67e22; }
-.clear-btn:hover{ background:#444; }
-
-.content{ flex:1; }
-
-.search-bar{
-    background:#fff;
-    padding:18px;
-    border-radius:10px;
-    display:flex;
-    gap:15px;
-    margin-bottom:25px;
-    box-shadow:0 2px 10px rgba(0,0,0,0.08);
-}
-
-.search-bar input{
-    flex:1;
-    padding:12px;
-    border:1px solid #ddd;
-    border-radius:6px;
-}
-
-.search-btn{
-    background:#e67e22;
-    color:#fff;
-    border:none;
-    padding:12px 25px;
-    border-radius:6px;
-    cursor:pointer;
-    font-weight:bold;
-}
-
-.item-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-    gap:20px;
-}
-
-.item-card{
-    background:#fff;
-    border-radius:10px;
-    overflow:hidden;
-    box-shadow:0 2px 12px rgba(0,0,0,0.08);
-    transition:0.3s;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-}
-
-.item-card:hover{ transform:translateY(-5px); }
-
-.item-image{
-    width:100%;
-    height:210px;
-    object-fit:cover;
-}
-
-.type-badge {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    background: #0f2c59;
-    color: #fff;
-    padding: 4px 10px;
-    border-radius: 4px;
-    font-size: 11px;
-    font-weight: bold;
-    z-index: 5;
-    text-transform: uppercase;
-}
-
-.card-body{
-    padding:18px;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-}
-
-.item-title{
-    font-size:16px;
-    font-weight:bold;
-    margin-bottom:6px;
-    color: #111;
-}
-
-.location-text {
-    color: #666;
-    font-size: 13px;
-    margin-bottom: 10px;
-}
-
-.stars {
-    color: #f39c12;
-    font-size: 13px;
-    margin-bottom: 8px;
-}
-
-.item-info{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:8px;
-    font-size:12px;
-    color:#666;
-    margin-bottom:15px;
-    background: #fdfdfd;
-    padding: 8px;
-    border-radius: 6px;
-    border: 1px solid #f0f0f0;
-}
-
-.card-buttons{
-    display:grid;
-    grid-template-columns: 1fr 1fr;
-    gap:8px;
-    margin-top: auto;
-}
-
-.inquiry-btn, .view-btn, .add-cart-btn{
-    border:none;
-    padding:9px 5px;
-    border-radius:6px;
-    cursor:pointer;
-    font-weight:bold;
-    font-size: 12px;
-    text-align: center;
-}
-
-.add-cart-btn { background: #27ae60; color: #fff; }
-.inquiry-btn{ background:#0f2c59; color:#fff; }
-.view-btn{ background:#e67e22; color:#fff; }
-
-.inquiry-btn:hover, .view-btn:hover, .add-cart-btn:hover{ opacity:0.9; }
-
-.modal{
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,0.8);
-    display:none;
-    justify-content:center;
-    align-items:center;
-    z-index:999;
-    padding:20px;
-}
-
-.modal-content{
-    background:#fff;
-    width:100%;
-    max-width:850px;
-    border-radius:10px;
-    overflow:hidden;
-    position:relative;
-    max-height:95vh;
-    overflow-y:auto;
-}
-
-.close-modal{
-    position:absolute;
-    top:15px;
-    right:15px;
-    width:35px;
-    height:35px;
-    border:none;
-    border-radius:50%;
-    background:#0f2c59;
-    color:#fff;
-    cursor:pointer;
-    z-index:10;
-}
-
-.modal-gallery{
-    display:grid;
-    grid-template-columns:1.2fr 1fr;
-    gap:20px;
-    padding:20px;
-}
-
-.main-image img{
-    width:100%;
-    height:300px;
-    object-fit:cover;
-    border-radius:10px;
-}
-
-.gallery-thumbnails {
-    display: flex;
-    gap: 8px;
-    margin-top: 10px;
-    overflow-x: auto;
-    padding-bottom: 5px;
-}
-
-.gallery-thumb {
-    width: 65px;
-    height: 50px;
-    object-fit: cover;
-    border-radius: 4px;
-    cursor: pointer;
-    border: 2px solid transparent;
-    opacity: 0.7;
-    transition: 0.2s;
-}
-
-.gallery-thumb:hover, .gallery-thumb.active-thumb {
-    border-color: #e67e22;
-    opacity: 1;
-}
-
-.related-section {
-    padding: 20px;
-    background: #f9f9f9;
-    border-top: 1px solid #eee;
-}
-
-.related-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 12px;
-    margin-top: 10px;
-}
-
-.related-card {
-    background: #fff;
-    padding: 10px;
-    border-radius: 8px;
-    border: 1px solid #ddd;
-    text-align: center;
-    cursor: pointer;
-}
-
-.related-card img {
-    width: 100%;
-    height: 110px;
-    object-fit: cover;
-    border-radius: 6px;
-}
-
-.payment-methods {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin: 15px 0;
-}
-
-.payment-method-card {
-    border: 2px solid #ddd;
-    border-radius: 8px;
-    padding: 12px;
-    text-align: center;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.payment-method-card.active {
-    border-color: #e67e22;
-    background: #fdf5ed;
-}
-
-.admin-sidebar-menu {
-    list-style: none;
-    margin-top: 10px;
-}
-
-.admin-sidebar-menu li {
-    padding: 12px 15px;
-    margin-bottom: 8px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: bold;
-    color: #333;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    transition: 0.2s;
-}
-
-.admin-sidebar-menu li:hover, .admin-sidebar-menu li.active-admin-tab {
-    background: #e67e22;
-    color: #fff;
-}
-
-.admin-panel-card {
-    background: #fff;
-    padding: 30px;
-    border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-    min-height: 400px;
-}
-
-.admin-panel-card h2 {
-    margin-bottom: 20px;
-    border-bottom: 2px solid #efefef;
-    padding-bottom: 10px;
-    color: #111;
-}
-
-.admin-data-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 15px;
-}
-
-.admin-data-table th, .admin-data-table td {
-    padding: 12px;
-    text-align: left;
-    border-bottom: 1px solid #eee;
-}
-
-.admin-data-table th {
-    background: #f9f9f9;
-    font-weight: bold;
-}
-
-.status-badge {
-    padding: 4px 8px;
-    border-radius: 4px;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-.status-success { background: #e6f4ea; color: #137333; }
-.status-pending { background: #ffeec2; color: #b06000; }
-.status-info { background: #e8f0fe; color: #1a73e8; }
-.status-danger { background: #fce8e6; color: #c5221f; }
-
-.action-btn {
-    border: none;
-    padding: 6px 10px;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 12px;
-    font-weight: bold;
-    margin-right: 4px;
-}
-.btn-edit { background: #2980b9; color: #fff; }
-.btn-delete { background: #c0392b; color: #fff; }
-.btn-approve { background: #27ae60; color: #fff; }
-
-.page-section {
-    background: #fff;
-    padding: 30px;
-    border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-    margin-bottom: 20px;
-}
-
-.floating-social-container {
-    position: fixed;
-    bottom: 25px;
-    right: 25px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    z-index: 1000;
-}
-
-.floating-btn {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: #fff;
-    font-size: 22px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    text-decoration: none;
-}
-
-.floating-btn:hover {
-    transform: scale(1.1);
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35);
-}
-
-.btn-whatsapp { background-color: #25d366; }
-.btn-instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
-.btn-facebook { background-color: #1877f2; }
-.btn-x { background-color: #000000; }
-
-.gallery-grid-admin {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 15px;
-    margin-top: 20px;
-}
-
-.gallery-card-admin {
-    background: #fff;
-    border: 1px solid #e0e0e0;
-    border-radius: 8px;
-    overflow: hidden;
-    position: relative;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-}
-
-.gallery-card-admin img {
-    width: 100%;
-    height: 130px;
-    object-fit: cover;
-}
-
-.gallery-card-admin .info {
-    padding: 10px;
-}
-
-.gallery-card-admin .info h4 {
-    font-size: 14px;
-    margin-bottom: 4px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-footer {
-    background: #0f2c59;
-    color: #fff;
-    margin-top: auto;
-    padding: 40px 40px 20px 40px;
-}
-
-.footer-content {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 30px;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.footer-section h4 {
-    font-size: 16px;
-    margin-bottom: 15px;
-    text-transform: uppercase;
-    color: #e67e22;
-}
-
-.footer-section p, .footer-section ul li a {
-    font-size: 14px;
-    color: #bbb;
-    text-decoration: none;
-    line-height: 1.6;
-}
-
-.footer-section ul { list-style: none; }
-
-.footer-bottom {
-    text-align: center;
-    margin-top: 40px;
-    padding-top: 20px;
-    border-top: 1px solid #1a3f7a;
-    font-size: 13px;
-    color: #888;
-}
-
-@media(max-width:900px){
-    .container{ flex-direction:column; }
-    .sidebar{ width:100%; }
-    .search-bar{ flex-direction:column; }
-    .modal-gallery{ grid-template-columns:1fr; }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TerraVantage | Acreage, Ranch & Land Marketplace</title>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="bg-sand-100 text-stone-800 font-sans antialiased selection:bg-forest-800 selection:text-white">
 
-<div class="topbar">
-    <div class="logo" id="mainLogo" title="Click for Agent Login">HAVEN <span>REAL ESTATE</span></div>
-    <div class="nav" id="mainNavbar">
-        <a href="#" class="active-nav" onclick="showPage('storefront', this)"><i class="fa fa-building"></i> All Properties</a>
-        <a href="#" onclick="showPage('sale', this)"><i class="fa fa-key"></i> For Sale</a>
-        <a href="#" onclick="showPage('rent', this)"><i class="fa fa-house-user"></i> For Rent</a>
-        <a href="#" onclick="showPage('apartments', this)"><i class="fa fa-city"></i> Apartments</a>
-        <a href="#" onclick="showPage('villas', this)"><i class="fa fa-hotel"></i> Villas & Houses</a>
-        <a href="#" onclick="showPage('valuation', this)"><i class="fa fa-calculator"></i> Valuation</a>
-        <a href="#" onclick="showPage('contact', this)"><i class="fa fa-user-tie"></i> Agent Consultation</a>
-        <button class="cart-icon-btn" onclick="openCartModal()">
-            <i class="fa fa-heart"></i> Saved (<span id="cartCount">0</span>)
-        </button>
-    </div>
-</div>
+    <!-- Toast Notification Container (Replaces alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-<div class="container" id="publicContainer">
-    
-    <div class="sidebar" id="mainFilterSidebar">
-        <h3><i class="fa fa-filter"></i> Property Filters</h3>
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-stone-900/50 backdrop-blur-xs z-30 hidden lg:hidden transition-opacity"></div>
 
-        <div class="filter-group">
-            <label>Search Keyword / Location</label>
-            <input type="text" id="filterKeyword" placeholder="e.g. Kilimani, Villa, Swimming Pool">
-        </div>
-
-        <div class="filter-group">
-            <label>Listing Purpose</label>
-            <select id="filterPurpose">
-                <option value="All">All Types</option>
-                <option value="For Rent">For Rent</option>
-                <option value="For Sale">For Sale</option>
-            </select>
-        </div>
-
-        <div class="filter-group">
-            <label>Property Category</label>
-            <select id="filterCategory">
-                <option value="All">All Categories</option>
-                <option value="Apartment">Apartment</option>
-                <option value="Villa">Villa / House</option>
-                <option value="Townhouse">Townhouse</option>
-                <option value="Commercial">Commercial Office</option>
-            </select>
-        </div>
-
-        <div class="filter-group">
-            <label>Price Range (KSh)</label>
-            <div class="price-inputs">
-                <input type="number" id="filterMinPrice" placeholder="Min">
-                <input type="number" id="filterMaxPrice" placeholder="Max">
-            </div>
-        </div>
-
-        <div class="filter-group">
-            <label>Minimum Bedrooms</label>
-            <select id="filterBedrooms">
-                <option value="All">Any Bedrooms</option>
-                <option value="1">1+ Bedrooms</option>
-                <option value="2">2+ Bedrooms</option>
-                <option value="3">3+ Bedrooms</option>
-                <option value="4">4+ Bedrooms</option>
-            </select>
-        </div>
-
-        <div class="filter-group">
-            <label><input type="checkbox" id="filterInStockOnly"> Available Immediately</label>
-        </div>
-
-        <button class="apply-btn" onclick="applyFilters()">Apply Filters</button>
-        <button class="clear-btn" onclick="resetFilters()">Reset Filters</button>
-    </div>
-
-    <div class="content">
-        <div class="search-bar" id="topSearchSection">
-            <input type="text" id="topSearchBar" placeholder="Search by city, neighborhood, listing ID, or features...">
-            <button class="search-btn" onclick="topSearch()">Search Properties</button>
-        </div>
-
-        <div id="catalogSection">
-            <h2 id="pageSectionTitle" style="margin-bottom:15px; color:#0f2c59;">Featured Properties & Listings</h2>
-            <div class="item-grid" id="itemGrid"></div>
-        </div>
-
-        <div id="valuationSection" class="page-section" style="display:none;">
-            <h2><i class="fa fa-calculator"></i> Free Property Valuation</h2>
-            <p style="margin: 10px 0 20px 0; color:#555;">Thinking of selling or renting your home? Get a market estimate from our certified property valuers.</p>
-            
-            <form onsubmit="event.preventDefault(); alert('Valuation request submitted! A real estate officer will inspect your property.');" style="display:grid; gap:12px; max-width:500px;">
-                <h3>Property Estimate Details</h3>
-                <input type="text" placeholder="Property Location / Address" required style="padding:10px; border-radius:6px; border:1px solid #ddd;">
-                <select style="padding:10px; border-radius:6px; border:1px solid #ddd;" required>
-                    <option value="">Select Property Type</option>
-                    <option>Apartment / Flat</option>
-                    <option>Standalone Villa</option>
-                    <option>Townhouse</option>
-                    <option>Land / Plot</option>
-                </select>
-                <input type="number" placeholder="Estimated Size (Sq Ft / Sq Meters)" required style="padding:10px; border-radius:6px; border:1px solid #ddd;">
-                <button type="submit" class="apply-btn">Submit Request</button>
-            </form>
-        </div>
-
-        <div id="contactSection" class="page-section" style="display:none;">
-            <h2><i class="fa fa-user-tie"></i> Consult a Licensed Real Estate Agent</h2>
-            <p style="margin-bottom:20px; color:#666;">Schedule site visits, inquire about lease terms, or explore commercial developments.</p>
-            
-            <form onsubmit="handleContactInquiry(event)" style="display:grid; gap:15px; max-width:600px;">
-                <input type="text" id="inqName" placeholder="Your Full Name" required style="padding:12px; border:1px solid #ddd; border-radius:6px;">
-                <input type="email" id="inqEmail" placeholder="Email Address" required style="padding:12px; border:1px solid #ddd; border-radius:6px;">
-                <input type="tel" id="inqPhone" placeholder="Phone Number" required style="padding:12px; border:1px solid #ddd; border-radius:6px;">
-                <select id="inqType" style="padding:12px; border:1px solid #ddd; border-radius:6px;" required>
-                    <option value="Mortgage & Bank Financing">Mortgage & Financing Options Inquiry</option>
-                    <option value="Payment Plan Request">Payment Plan / Installments Request</option>
-                    <option value="General Property Inquiries">General Property Inquiries</option>
-                </select>
-                <textarea id="inqMessage" rows="5" placeholder="Tell us about your preferred property location, financing needs, budget, and requirements..." required style="padding:12px; border:1px solid #ddd; border-radius:6px;"></textarea>
-                <button type="submit" class="apply-btn">Submit Inquiry</button>
-            </form>
-        </div>
-    </div>
-</div>
-
-<div class="container" id="adminContainer" style="display: none;">
-    <div class="sidebar">
-        <h3>Agent Portal</h3>
-        <ul class="admin-sidebar-menu">
-            <li class="active-admin-tab" onclick="switchAdminTab('revenue')"><i class="fa fa-chart-line"></i> Total Revenue</li>
-            <li onclick="switchAdminTab('invoice')"><i class="fa fa-file-contract"></i> Sales & Lease Contracts</li>
-            <li onclick="switchAdminTab('inquiries')"><i class="fa fa-comments"></i> Inquiries Hub</li>
-            <li onclick="switchAdminTab('gallery')"><i class="fa fa-images"></i> Media Gallery</li>
-            <li onclick="switchAdminTab('commission')"><i class="fa fa-percentage"></i> Agent Commissions</li>
-            <li onclick="switchAdminTab('products')"><i class="fa fa-building"></i> Listings & Discounts</li>
-            <li onclick="switchAdminTab('settings')"><i class="fa fa-users-cog"></i> Staff & Team Settings</li>
-        </ul>
-    </div>
-    
-    <div class="content">
-        <div id="panel-revenue" class="admin-panel-card">
-            <h2>Property Financial Summary</h2>
-            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:20px;">
-                <div style="background:#f4f4f4; padding:20px; border-radius:8px;">
-                    <p style="color:#666; font-size:14px;">Total Transaction Revenue</p>
-                    <h3 id="revenueGrossSales" style="font-size:24px; margin-top:5px; color:#0f2c59;">KSh 0</h3>
-                </div>
-                <div style="background:#f4f4f4; padding:20px; border-radius:8px;">
-                    <p style="color:#666; font-size:14px;">Agent Commissions Paid</p>
-                    <h3 id="revenueCommissionsPaid" style="font-size:24px; margin-top:5px; color:#e67e22;">KSh 0</h3>
-                </div>
-            </div>
-        </div>
-
-        <div id="panel-invoice" class="admin-panel-card" style="display: none;">
-            <h2>Lease & Sale Contract Records</h2>
-            <button class="apply-btn" style="width: auto; padding: 10px 20px; margin-bottom:15px;" onclick="openInvoiceModal()">+ New Deal / Contract</button>
-            <table class="admin-data-table">
-                <thead>
-                    <tr><th>Deal ID</th><th>Client Name</th><th>Property Title</th><th>Assigned Agent</th><th>Total Value</th><th>Status</th><th>Actions</th></tr>
-                </thead>
-                <tbody id="adminInvoiceTableBody"></tbody>
-            </table>
-        </div>
-
-        <!-- INQUIRIES MODULE PANEL -->
-        <div id="panel-inquiries" class="admin-panel-card" style="display: none;">
-            <h2>Inquiries Hub & Lead Management</h2>
-            <p style="color:#666; margin-bottom:15px; font-size:14px;">Centralized hub to process, assign, and respond to incoming client leads and messages.</p>
-            
-            <div style="display: flex; gap: 15px; margin-bottom: 20px; align-items: center;">
-                <label style="font-size: 13px; font-weight: bold;">Filter by Status:</label>
-                <select id="inquiryStatusFilter" onchange="renderAdminTables()" style="padding: 8px 12px; border-radius: 6px; border: 1px solid #ddd; max-width: 200px;">
-                    <option value="All">All Inquiries</option>
-                    <option value="Pending">Pending</option>
-                    <option value="In Progress">In Progress</option>
-                    <option value="Answered">Answered</option>
-                    <option value="Archived">Archived</option>
-                </select>
-            </div>
-
-            <table class="admin-data-table">
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Client Details</th>
-                        <th>Message</th>
-                        <th>Assigned Salesperson</th>
-                        <th>Status</th>
-                        <th>Response / Actions</th>
-                    </tr>
-                </thead>
-                <tbody id="adminInquiriesTableBody"></tbody>
-            </table>
-        </div>
-
-        <!-- GALLERY MODULE PANEL -->
-        <div id="panel-gallery" class="admin-panel-card" style="display: none;">
-            <h2>Promotional & Product Media Gallery</h2>
-            <p style="color:#666; margin-bottom:15px; font-size:14px;">Upload, categorize, and control visibility for showcase and marketing media.</p>
-            <button class="apply-btn" style="width: auto; padding: 10px 20px; margin-bottom:15px;" onclick="openAddGalleryModal()">+ Upload Media Asset</button>
-            
-            <div class="gallery-grid-admin" id="adminGalleryGrid"></div>
-        </div>
-
-        <div id="panel-commission" class="admin-panel-card" style="display: none;">
-            <h2>Agent Sales Commissions</h2>
-            <table class="admin-data-table">
-                <thead>
-                    <tr><th>Agent Name</th><th>Role</th><th>Sales Volume</th><th>Comm Rate</th><th>Earned Payout</th></tr>
-                </thead>
-                <tbody id="adminCommissionTableBody"></tbody>
-            </table>
-        </div>
-
-        <div id="panel-products" class="admin-panel-card" style="display: none;">
-            <h2>Property Listings & Discount Management</h2>
-            <button class="apply-btn" style="width: auto; padding: 10px 20px; margin-bottom:15px;" onclick="openAddProductModal()">+ Add New Property Listing</button>
-            <table class="admin-data-table">
-                <thead>
-                    <tr><th>Title</th><th>Type</th><th>Base Price</th><th>Discount %</th><th>Final Price</th><th>Availability</th><th>Action</th></tr>
-                </thead>
-                <tbody id="adminProductsTableBody"></tbody>
-            </table>
-        </div>
-
-        <!-- SETTINGS MODULE PANEL -->
-        <div id="panel-settings" class="admin-panel-card" style="display: none;">
-            <h2>Admin & Sales Team Management</h2>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
-                <div>
-                    <h3 style="font-size: 16px; margin-bottom: 15px; color:#e67e22;">Add New Team Member / Salesperson</h3>
-                    <form id="addEmployeeForm" style="display: grid; gap: 12px; background: #f9f9f9; padding: 20px; border-radius: 8px;">
-                        <input type="text" id="empName" placeholder="Full Name" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-                        <input type="email" id="empEmail" placeholder="Email Address" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-                        <input type="tel" id="empPhone" placeholder="Phone Number" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-                        <input type="password" id="empPassword" placeholder="Initial Password / Link" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-                        <select id="empRole" style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-                            <option value="Admin">Admin (Full Control)</option>
-                            <option value="Salesperson" selected>Salesperson (Inquiries & Sales)</option>
-                        </select>
-                        <input type="number" id="empCommRate" min="0" max="100" value="3" step="0.1" placeholder="Comm Rate %" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-                        <button type="submit" class="apply-btn">Create Staff Account</button>
-                    </form>
-                </div>
-                <div>
-                    <h3 style="font-size: 16px; margin-bottom: 15px; color:#e67e22;">Staff Roster & Access Roles</h3>
-                    <table class="admin-data-table">
-                        <thead>
-                            <tr>
-                                <th>Name / Email</th>
-                                <th>Role</th>
-                                <th>Status</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
-                        <tbody id="adminEmployeesTableBody"></tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- INQUIRY ANSWER MODAL -->
-<div class="modal" id="inquiryReplyModal">
-    <div class="modal-content" style="max-width: 500px; padding: 30px;">
-        <button class="close-modal" onclick="closeModal('inquiryReplyModal')"><i class="fa fa-times"></i></button>
-        <h3 style="margin-bottom: 15px; text-align: center;">Respond to Inquiry</h3>
-        <form id="inquiryReplyForm" style="display: grid; gap: 12px;">
-            <input type="hidden" id="replyInquiryId">
-            <div>
-                <label style="font-size:12px; color:#666;">Recipient:</label>
-                <div id="replyRecipientText" style="font-weight:bold;"></div>
-            </div>
-            <div>
-                <label style="font-size:12px; color:#666;">Original Query:</label>
-                <div id="replyQueryText" style="font-size:13px; font-style:italic; background:#f9f9f9; padding:8px; border-radius:4px; margin-top:3px;"></div>
-            </div>
-            <textarea id="replyMessageText" rows="5" placeholder="Write response message here... (Auto-triggers email notification to customer)" required style="padding:10px; border:1px solid #ddd; border-radius:6px;"></textarea>
-            <button type="submit" class="apply-btn" style="background:#27ae60;"><i class="fa fa-paper-plane"></i> Send Email Response</button>
-        </form>
-    </div>
-</div>
-
-<!-- ADD GALLERY MEDIA MODAL -->
-<div class="modal" id="addGalleryModal">
-    <div class="modal-content" style="max-width: 500px; padding: 30px;">
-        <button class="close-modal" onclick="closeModal('addGalleryModal')"><i class="fa fa-times"></i></button>
-        <h3 style="margin-bottom: 20px; text-align: center;">Upload Gallery Media Asset</h3>
-        <form id="addGalleryForm" style="display: grid; gap: 12px;">
-            <input type="text" id="galTitle" placeholder="Asset Title" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-            <input type="url" id="galUrl" placeholder="Image URL (Or bulk comma-separated URLs)" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-            <select id="galCategory" style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-                <option value="Product Showcase">Product Showcase</option>
-                <option value="Events">Events</option>
-                <option value="Recent Projects">Recent Projects</option>
-            </select>
-            <select id="galStatus" style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-                <option value="published">Published (Public)</option>
-                <option value="draft">Draft (Hidden)</option>
-            </select>
-            <button type="submit" class="apply-btn" style="background:#e67e22;">Save Asset</button>
-        </form>
-    </div>
-</div>
-
-<div class="modal" id="adminLoginModal">
-    <div class="modal-content" style="max-width: 400px; padding: 30px;">
-        <button class="close-modal" onclick="closeModal('adminLoginModal')"><i class="fa fa-times"></i></button>
-        <h3 style="margin-bottom: 20px; text-align: center;">Agent Portal Login</h3>
-        <form id="adminLoginForm" style="display: grid; gap: 15px;">
-            <input type="email" id="adminEmail" placeholder="Agent Email" required style="padding:12px; border:1px solid #ddd; border-radius:6px;">
-            <input type="password" id="adminPassword" placeholder="Password" required style="padding:12px; border:1px solid #ddd; border-radius:6px;">
-            <button type="submit" class="apply-btn" style="background:#e67e22;">Login</button>
-        </form>
-    </div>
-</div>
-
-<div class="modal" id="invoiceModal">
-    <div class="modal-content" style="max-width: 500px; padding: 30px;">
-        <button class="close-modal" onclick="closeModal('invoiceModal')"><i class="fa fa-times"></i></button>
-        <h3 id="invoiceModalTitle" style="margin-bottom: 20px; text-align: center;">Create Transaction Record</h3>
-        <form id="invoiceForm" style="display: grid; gap: 12px;">
-            <input type="hidden" id="invId">
-            <input type="text" id="invCustomer" placeholder="Buyer / Tenant Name" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-            <input type="text" id="invProduct" placeholder="Property Details" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-            <select id="invSalesRep" style="padding:10px; border:1px solid #ddd; border-radius:6px;"></select>
-            <input type="number" id="invAmount" placeholder="Amount (KSh)" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-            <select id="invStatus" style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-                <option value="Paid">Paid / Closed</option>
-                <option value="Pending">Pending Escrow</option>
-            </select>
-            <button type="submit" class="apply-btn" style="background:#e67e22;">Save Contract</button>
-        </form>
-    </div>
-</div>
-
-<div class="modal" id="discountModal">
-    <div class="modal-content" style="max-width: 400px; padding: 30px;">
-        <button class="close-modal" onclick="closeModal('discountModal')"><i class="fa fa-times"></i></button>
-        <h3 style="margin-bottom: 15px; text-align: center;">Set Special Discount</h3>
-        <form id="discountForm" style="display: grid; gap: 12px;">
-            <input type="hidden" id="discProdId">
-            <div id="discProdNameDisplay" style="font-weight: bold; text-align: center; color: #0f2c59; margin-bottom: 5px;"></div>
-            <label style="font-size: 13px; font-weight: bold;">Discount Percentage (%)</label>
-            <input type="number" id="discValue" min="0" max="100" value="0" placeholder="e.g. 5 for 5% price drop" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-            <button type="submit" class="apply-btn" style="background:#e67e22;">Apply Price Adjustment</button>
-        </form>
-    </div>
-</div>
-
-<div class="modal" id="itemModal">
-    <div class="modal-content">
-        <button class="close-modal" onclick="closeModal('itemModal')"><i class="fa fa-times"></i></button>
-        <div class="modal-gallery">
-            <div>
-                <div class="main-image"><img id="modalMainImage" src=""></div>
-                <div class="gallery-thumbnails" id="modalThumbnails"></div>
-            </div>
-            <div>
-                <h2 id="modalTitle"></h2>
-                <div class="location-text" id="modalLocation"></div>
-                <div class="stars" id="modalStars"></div>
-                <div id="modalPriceBox" style="margin: 10px 0;"></div>
-                <div class="item-info" id="modalItemInfo"></div>
-                
-                <form style="display:grid; gap:8px; margin-top:15px;" onsubmit="event.preventDefault(); alert('Site Visit Scheduled!'); closeModal('itemModal');">
-                    <h4 style="font-size:14px;">Schedule a Site Tour</h4>
-                    <input type="text" placeholder="Your Name" required style="padding:8px; border:1px solid #ddd; border-radius:4px;">
-                    <input type="email" placeholder="Your Email" required style="padding:8px; border:1px solid #ddd; border-radius:4px;">
-                    <textarea rows="2" placeholder="Preferred date & time for viewing..." required style="padding:8px; border:1px solid #ddd; border-radius:4px;"></textarea>
-
-                    <button type="submit" class="apply-btn" style="margin-top:5px;">Book Viewing</button>
-                </form>
-            </div>
-        </div>
-
-        <div class="related-section">
-            <h3><i class="fa fa-building"></i> Similar Properties</h3>
-            <div class="related-grid" id="relatedGrid"></div>
-        </div>
-    </div>
-</div>
-
-<div class="modal" id="cartModal">
-    <div class="modal-content" style="max-width: 600px; padding: 25px;">
-        <button class="close-modal" onclick="closeModal('cartModal')"><i class="fa fa-times"></i></button>
-        <h2><i class="fa fa-heart"></i> Saved Properties & Down-Payment</h2>
+    <div class="flex min-h-screen relative">
         
-        <div id="cartItemsList" style="margin:20px 0; max-height:200px; overflow-y:auto;"></div>
-        <div style="font-size:18px; font-weight:bold; text-align:right; margin-bottom:15px;">
-            Total Reservation Fee: <span id="cartTotalPrice" style="color:#e67e22;">KSh 0</span>
-        </div>
+        <!-- LEFT SIDEBAR -->
+        <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-80 bg-forest-950 text-sand-50 flex flex-col transition-transform duration-300 -translate-x-full lg:translate-x-0 border-r border-forest-800/60 shadow-2xl lg:shadow-none">
+            
+            <!-- Brand Logo Header -->
+            <div class="p-6 border-b border-forest-800/80 flex items-center justify-between">
+                <div class="flex items-center gap-3 cursor-pointer" onclick="switchNav('browse')">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-forest-950 shadow-lg shadow-amber-500/20">
+                        <i data-lucide="compass" class="w-6 h-6 stroke-[2.2]"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-xl tracking-tight text-white block leading-none">TerraVantage</span>
+                        <span class="text-[11px] uppercase tracking-widest text-forest-300 font-medium mt-1 block">Acreage & Land</span>
+                    </div>
+                </div>
+                <button onclick="toggleSidebar(false)" class="lg:hidden p-2 rounded-lg text-forest-300 hover:text-white hover:bg-forest-800">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
 
-        <h3 style="font-size:15px; margin-bottom:8px;">Select Payment Method for Holding Deposit:</h3>
-        <div class="payment-methods">
-            <div class="payment-method-card active" id="payMpesa" onclick="selectPayment('mpesa')">
-                <i class="fa fa-mobile-alt fa-2x" style="color:#27ae60;"></i>
-                <div style="font-size:12px; margin-top:5px;">M-Pesa Express</div>
+            <!-- Scrollable Sidebar Content -->
+            <div class="flex-1 overflow-y-auto px-5 py-5 space-y-7">
+                
+                <!-- Quick Navigation Links -->
+                <div>
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-forest-400 px-2 mb-2">Navigation</p>
+                    <nav class="space-y-1">
+                        <button onclick="switchNav('browse')" id="nav-browse" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium bg-forest-800/90 text-white shadow-xs transition-all">
+                            <span class="flex items-center gap-3">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-amber-400"></i>
+                                Browse Land
+                            </span>
+                            <span id="nav-total-badge" class="text-xs bg-forest-950/80 text-forest-200 px-2 py-0.5 rounded-full">8</span>
+                        </button>
+
+                        <button onclick="switchNav('saved')" id="nav-saved" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-forest-200 hover:bg-forest-900 hover:text-white transition-all">
+                            <span class="flex items-center gap-3">
+                                <i data-lucide="heart" class="w-4 h-4 text-rose-400"></i>
+                                Saved Properties
+                            </span>
+                            <span id="nav-saved-badge" class="text-xs bg-forest-800 text-amber-300 px-2 py-0.5 rounded-full font-semibold">0</span>
+                        </button>
+
+                        <button onclick="openSellModal()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-forest-200 hover:bg-forest-900 hover:text-white transition-all">
+                            <span class="flex items-center gap-3">
+                                <i data-lucide="plus-circle" class="w-4 h-4 text-emerald-400"></i>
+                                Sell Your Land
+                            </span>
+                            <span class="text-[10px] uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30 px-1.5 py-0.5 rounded">List</span>
+                        </button>
+
+                        <button onclick="switchNav('insights')" id="nav-insights" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-forest-200 hover:bg-forest-900 hover:text-white transition-all">
+                            <span class="flex items-center gap-3">
+                                <i data-lucide="trending-up" class="w-4 h-4 text-sky-400"></i>
+                                Market Insights
+                            </span>
+                        </button>
+
+                        <button onclick="openContactModal()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-forest-200 hover:bg-forest-900 hover:text-white transition-all">
+                            <span class="flex items-center gap-3">
+                                <i data-lucide="phone-call" class="w-4 h-4 text-forest-300"></i>
+                                Contact Land Specialist
+                            </span>
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- Divider -->
+                <div class="border-t border-forest-800/80"></div>
+
+                <!-- Filters Section -->
+                <div id="sidebar-filters-panel" class="space-y-5">
+                    <div class="flex items-center justify-between px-1">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-forest-300 flex items-center gap-1.5">
+                            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-amber-400"></i>
+                            Parcel Filters
+                        </span>
+                        <button onclick="resetFilters()" class="text-xs text-amber-400 hover:text-amber-300 underline underline-offset-2 font-medium">
+                            Reset All
+                        </button>
+                    </div>
+
+                    <!-- Location / Region Filter -->
+                    <div class="space-y-2">
+                        <label class="text-xs font-medium text-forest-200 block">Region / County</label>
+                        <div class="relative">
+                            <select id="filter-location" onchange="applyFilters()" class="w-full bg-forest-900 border border-forest-700/80 text-white text-sm rounded-xl px-3.5 py-2.5 appearance-none focus:outline-none focus:border-amber-400 transition-colors">
+                                <option value="all">All Regions & Counties</option>
+                                <option value="Montana">Gallatin & Park County, MT</option>
+                                <option value="Texas">Hill Country & Fredericksburg, TX</option>
+                                <option value="Oregon">Willamette & Deschutes, OR</option>
+                                <option value="Colorado">San Juan & Routt County, CO</option>
+                                <option value="Tennessee">Cumberland Plateau, TN</option>
+                                <option value="Kenya">Rift Valley & Nanyuki, KE</option>
+                            </select>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-forest-400 absolute right-3 top-3 pointer-events-none"></i>
+                        </div>
+                    </div>
+
+                    <!-- Acreage Range -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs">
+                            <label class="font-medium text-forest-200">Minimum Acreage</label>
+                            <span id="acreage-display" class="text-amber-400 font-semibold">Any Size</span>
+                        </div>
+                        <input type="range" id="filter-acreage" min="0" max="100" step="5" value="0" oninput="updateAcreageLabel(this.value); applyFilters();" class="w-full accent-amber-500 bg-forest-800 h-1.5 rounded-lg cursor-pointer">
+                        <div class="flex justify-between text-[10px] text-forest-400">
+                            <span>0 Ac</span>
+                            <span>25 Ac</span>
+                            <span>50 Ac</span>
+                            <span>100+ Ac</span>
+                        </div>
+                    </div>
+
+                    <!-- Price Range -->
+                    <div class="space-y-2">
+                        <label class="text-xs font-medium text-forest-200 block">Total Price Range</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div class="relative">
+                                <span class="absolute left-3 top-2 text-xs text-forest-400">$</span>
+                                <input type="number" id="filter-min-price" placeholder="Min" onchange="applyFilters()" class="w-full bg-forest-900 border border-forest-700/80 text-white text-xs rounded-xl pl-6 pr-2 py-2 focus:outline-none focus:border-amber-400 placeholder:text-forest-500">
+                            </div>
+                            <div class="relative">
+                                <span class="absolute left-3 top-2 text-xs text-forest-400">$</span>
+                                <input type="number" id="filter-max-price" placeholder="Max" onchange="applyFilters()" class="w-full bg-forest-900 border border-forest-700/80 text-white text-xs rounded-xl pl-6 pr-2 py-2 focus:outline-none focus:border-amber-400 placeholder:text-forest-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Land Type Checkboxes -->
+                    <div class="space-y-2.5">
+                        <label class="text-xs font-medium text-forest-200 block">Land Classification</label>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-2.5 text-sm text-forest-100 cursor-pointer hover:text-white">
+                                <input type="checkbox" value="Residential" checked onchange="applyFilters()" class="land-type-cb rounded border-forest-600 bg-forest-900 text-amber-500 focus:ring-amber-500">
+                                <span>Residential Acreage</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 text-sm text-forest-100 cursor-pointer hover:text-white">
+                                <input type="checkbox" value="Agricultural" checked onchange="applyFilters()" class="land-type-cb rounded border-forest-600 bg-forest-900 text-amber-500 focus:ring-amber-500">
+                                <span>Agricultural & Farm</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 text-sm text-forest-100 cursor-pointer hover:text-white">
+                                <input type="checkbox" value="Forest/Ranch" checked onchange="applyFilters()" class="land-type-cb rounded border-forest-600 bg-forest-900 text-amber-500 focus:ring-amber-500">
+                                <span>Forest, Timber & Ranch</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 text-sm text-forest-100 cursor-pointer hover:text-white">
+                                <input type="checkbox" value="Commercial" checked onchange="applyFilters()" class="land-type-cb rounded border-forest-600 bg-forest-900 text-amber-500 focus:ring-amber-500">
+                                <span>Commercial & Development</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Zoning & Utilities Pills -->
+                    <div class="space-y-2.5">
+                        <label class="text-xs font-medium text-forest-200 block">Utilities & Features</label>
+                        <div class="flex flex-wrap gap-1.5" id="utility-pills">
+                            <button type="button" onclick="toggleUtilityFilter(this, 'Water Access')" class="util-pill text-xs px-2.5 py-1.5 rounded-lg border border-forest-700 bg-forest-900/70 text-forest-200 hover:border-amber-400 transition-all">Water Access</button>
+                            <button type="button" onclick="toggleUtilityFilter(this, 'Electricity')" class="util-pill text-xs px-2.5 py-1.5 rounded-lg border border-forest-700 bg-forest-900/70 text-forest-200 hover:border-amber-400 transition-all">Electricity</button>
+                            <button type="button" onclick="toggleUtilityFilter(this, 'Paved Road')" class="util-pill text-xs px-2.5 py-1.5 rounded-lg border border-forest-700 bg-forest-900/70 text-forest-200 hover:border-amber-400 transition-all">Paved Road</button>
+                            <button type="button" onclick="toggleUtilityFilter(this, 'Fenced')" class="util-pill text-xs px-2.5 py-1.5 rounded-lg border border-forest-700 bg-forest-900/70 text-forest-200 hover:border-amber-400 transition-all">Fenced</button>
+                            <button type="button" onclick="toggleUtilityFilter(this, 'Owner Financing')" class="util-pill text-xs px-2.5 py-1.5 rounded-lg border border-forest-700 bg-forest-900/70 text-forest-200 hover:border-amber-400 transition-all">Owner Financing</button>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="payment-method-card" id="payCard" onclick="selectPayment('card')">
-                <i class="fa fa-credit-card fa-2x" style="color:#2980b9;"></i>
-                <div style="font-size:12px; margin-top:5px;">Bank Transfer / Card</div>
+
+            <!-- Sidebar Bottom CTA -->
+            <div class="p-4 border-t border-forest-800/80 bg-forest-900/40">
+                <div class="bg-forest-900 border border-forest-700/60 rounded-xl p-3.5">
+                    <p class="text-xs font-semibold text-white">Have acreage to sell?</p>
+                    <p class="text-[11px] text-forest-300 mt-0.5">Get a free GIS land valuation within 24 hours.</p>
+                    <button onclick="openSellModal()" class="mt-2.5 w-full py-2 px-3 bg-amber-500 hover:bg-amber-400 text-forest-950 font-semibold text-xs rounded-lg transition-colors shadow-sm">
+                        List Your Parcel
+                    </button>
+                </div>
             </div>
-            <div class="payment-method-card" id="payCod" onclick="selectPayment('cod')">
-                <i class="fa fa-handshake fa-2x" style="color:#f39c12;"></i>
-                <div style="font-size:12px; margin-top:5px;">Pay at Office</div>
-            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <div class="flex-1 flex flex-col min-w-0">
+            
+            <!-- TOP STICKY HEADER BAR -->
+            <header class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-sand-300/80 px-4 sm:px-6 lg:px-8 py-3.5 shadow-2xs">
+                <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    
+                    <!-- Left: Mobile Sidebar Toggle + Search Bar -->
+                    <div class="flex items-center gap-3 flex-1">
+                        <button onclick="toggleSidebar(true)" class="lg:hidden p-2.5 rounded-xl bg-sand-100 hover:bg-sand-200 text-forest-900 border border-sand-300 transition-colors" aria-label="Open Filters">
+                            <i data-lucide="panel-left" class="w-5 h-5"></i>
+                        </button>
+
+                        <div class="relative flex-1 max-w-xl">
+                            <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-3"></i>
+                            <input type="text" id="search-input" oninput="applyFilters()" placeholder="Search by county, parcel name, river frontage, zoning..." class="w-full bg-sand-50 border border-sand-300 focus:border-forest-700 focus:bg-white rounded-xl pl-10 pr-4 py-2 text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none transition-all">
+                        </div>
+                    </div>
+
+                    <!-- Right: Sort & View Mode Toggle -->
+                    <div class="flex items-center justify-between md:justify-end gap-2.5">
+                        
+                        <!-- Sort Dropdown -->
+                        <div class="relative">
+                            <select id="sort-select" onchange="applyFilters()" class="bg-sand-50 border border-sand-300 hover:border-stone-400 rounded-xl pl-3 pr-8 py-2 text-xs sm:text-sm font-medium text-stone-700 appearance-none focus:outline-none focus:border-forest-700 cursor-pointer">
+                                <option value="newest">Sort: Newest Listings</option>
+                                <option value="price-asc">Price: Low to High</option>
+                                <option value="price-desc">Price: High to Low</option>
+                                <option value="acres-desc">Acreage: Largest First</option>
+                                <option value="ppa-asc">Price / Acre: Lowest</option>
+                            </select>
+                            <i data-lucide="arrow-up-down" class="w-3.5 h-3.5 text-stone-500 absolute right-2.5 top-3 pointer-events-none"></i>
+                        </div>
+
+                        <!-- Grid vs Map/Split View Toggle -->
+                        <div class="inline-flex bg-sand-200/80 p-1 rounded-xl border border-sand-300">
+                            <button onclick="setViewMode('grid')" id="btn-view-grid" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-forest-900 shadow-xs transition-all">
+                                <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+                                <span>Grid</span>
+                            </button>
+                            <button onclick="setViewMode('split')" id="btn-view-split" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-stone-600 hover:text-stone-900 transition-all">
+                                <i data-lucide="map" class="w-3.5 h-3.5"></i>
+                                <span>Map Split</span>
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </header>
+
+            <!-- MAIN VIEWPORT -->
+            <main class="flex-1 px-4 sm:px-6 lg:px-8 py-6 max-w-7xl w-full mx-auto">
+                
+                <!-- VIEW 1: BROWSE / SAVED LAND -->
+                <div id="view-listings">
+                    <!-- Sub-header Summary & Active Filter Chips -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                        <div>
+                            <div class="flex items-center gap-2.5">
+                                <h1 id="page-heading" class="font-display font-bold text-2xl sm:text-3xl text-forest-950 tracking-tight">Available Acreage & Ranches</h1>
+                                <span id="results-count-pill" class="px-2.5 py-0.5 rounded-full bg-forest-100 text-forest-800 font-semibold text-xs border border-forest-200">8 Parcels</span>
+                            </div>
+                            <p id="page-subheading" class="text-sm text-stone-500 mt-1">Verified land tracts with surveyed boundaries, mineral rights data, and soil profiles.</p>
+                        </div>
+
+                        <!-- Quick Stat Summary -->
+                        <div class="flex items-center gap-4 bg-white px-4 py-2.5 rounded-xl border border-sand-300/90 shadow-2xs self-start sm:self-auto">
+                            <div>
+                                <span class="text-[10px] uppercase tracking-wider text-stone-400 font-semibold block">Total Acreage Shown</span>
+                                <span id="stat-total-acres" class="font-display font-bold text-base text-forest-800">264.7 Acres</span>
+                            </div>
+                            <div class="h-7 w-px bg-sand-200"></div>
+                            <div>
+                                <span class="text-[10px] uppercase tracking-wider text-stone-400 font-semibold block">Avg. Price / Acre</span>
+                                <span id="stat-avg-ppa" class="font-display font-bold text-base text-amber-600">$14,250</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Content Container: Supports Grid Mode & Split Map Mode -->
+                    <div id="listings-layout" class="grid grid-cols-1 gap-6">
+                        
+                        <!-- Property Cards Grid -->
+                        <div id="property-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                            <!-- Cards injected dynamically by JS -->
+                        </div>
+
+                        <!-- Interactive Parcel Map Panel (Shown in Split View) -->
+                        <div id="split-map-panel" class="hidden lg:sticky lg:top-24 h-[520px] lg:h-[calc(100vh-8rem)] bg-forest-950 rounded-2xl border border-sand-300 overflow-hidden shadow-lg relative">
+                            <!-- Topographic SVG Map Canvas -->
+                            <div class="absolute inset-0 bg-[#1a2e25]">
+                                <svg class="w-full h-full opacity-35" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+                                    <!-- Topographic Contour Lines -->
+                                    <path d="M-50,120 Q180,60 350,160 T750,110 T900,200" fill="none" stroke="#6a9d84" stroke-width="1.5"/>
+                                    <path d="M-50,160 Q190,100 360,200 T760,150 T900,240" fill="none" stroke="#6a9d84" stroke-width="1"/>
+                                    <path d="M-50,210 Q200,150 370,250 T770,200 T900,290" fill="none" stroke="#6a9d84" stroke-width="1.5"/>
+                                    <path d="M-50,350 Q240,280 450,380 T850,320" fill="none" stroke="#498066" stroke-width="1.5"/>
+                                    <path d="M-50,410 Q250,340 460,440 T850,380" fill="none" stroke="#498066" stroke-width="1"/>
+                                    <path d="M-50,470 Q260,400 470,500 T850,440" fill="none" stroke="#498066" stroke-width="1.5"/>
+                                    <!-- River / Creek -->
+                                    <path d="M120,-20 C160,140 80,260 220,390 C310,470 290,550 340,630" fill="none" stroke="#38bdf8" stroke-width="5" stroke-opacity="0.6"/>
+                                    <!-- County Highway -->
+                                    <path d="M-20,510 L820,190" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="8 6" stroke-opacity="0.5"/>
+                                    <!-- Grid Section Lines -->
+                                    <g stroke="#ffffff" stroke-opacity="0.07" stroke-width="1">
+                                        <line x1="200" y1="0" x2="200" y2="600"/>
+                                        <line x1="400" y1="0" x2="400" y2="600"/>
+                                        <line x1="600" y1="0" x2="600" y2="600"/>
+                                        <line x1="0" y1="200" x2="800" y2="200"/>
+                                        <line x1="0" y1="400" x2="800" y2="400"/>
+                                    </g>
+                                </svg>
+                            </div>
+
+                            <!-- Map Header Overlay -->
+                            <div class="relative z-10 p-4 flex items-center justify-between bg-gradient-to-b from-forest-950/90 to-transparent">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                    <span class="text-xs font-semibold text-white tracking-wide">Interactive GIS Parcel Overlay</span>
+                                </div>
+                                <span class="text-[11px] bg-forest-900/90 border border-forest-700 text-forest-200 px-2.5 py-1 rounded-lg">Click pin to inspect tract</span>
+                            </div>
+
+                            <!-- Dynamic Parcel Pins Layer -->
+                            <div id="map-pins-container" class="absolute inset-0 z-10 pointer-events-none">
+                                <!-- Pins populated dynamically -->
+                            </div>
+
+                            <!-- Map Legend Footer -->
+                            <div class="absolute bottom-4 left-4 right-4 z-10 bg-forest-950/90 backdrop-blur-md border border-forest-800 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-forest-200">
+                                <div class="flex items-center gap-4">
+                                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> Selected / Active Tract</span>
+                                    <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 bg-sky-400 inline-block"></span> Perennial Creek</span>
+                                    <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 bg-amber-400/60 inline-block"></span> County Hwy</span>
+                                </div>
+                                <span class="text-forest-400">Survey Datum: NAD83 / WGS84</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Empty State (Shown when filters yield 0 results) -->
+                    <div id="empty-state" class="hidden bg-white rounded-2xl border border-sand-300 p-12 text-center my-6">
+                        <div class="w-14 h-14 rounded-2xl bg-sand-100 text-forest-700 flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="trees" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-forest-950">No matching acreage parcels found</h3>
+                        <p class="text-sm text-stone-500 max-w-md mx-auto mt-1.5">Try expanding your minimum acreage slider, adjusting your price ceiling, or clearing utility filters.</p>
+                        <button onclick="resetFilters()" class="mt-5 px-5 py-2.5 bg-forest-800 hover:bg-forest-900 text-white text-sm font-semibold rounded-xl transition-colors">
+                            Reset All Filters
+                        </button>
+                    </div>
+                </div>
+
+                <!-- VIEW 2: MARKET INSIGHTS TAB -->
+                <div id="view-insights" class="hidden space-y-6">
+                    <div class="bg-forest-950 text-white rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+                        <div class="relative z-10 max-w-2xl">
+                            <span class="text-xs font-semibold uppercase tracking-widest text-amber-400">2026 Rural Land Report</span>
+                            <h2 class="font-display font-bold text-2xl sm:text-3xl mt-1">Acreage Valuation & Timberland Trends</h2>
+                            <p class="text-forest-200 text-sm mt-2 leading-relaxed">Demand for recreational ranchland, off-grid homesteads, and irrigated agricultural acreage continues to outpace supply across key western and highland corridors.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <div class="bg-white p-6 rounded-2xl border border-sand-300 shadow-2xs">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-stone-400">YoY Land Appreciation</span>
+                                <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">+11.4%</span>
+                            </div>
+                            <p class="font-display font-bold text-3xl text-forest-950 mt-2">$13,890 <span class="text-sm font-normal text-stone-500">/ acre</span></p>
+                            <p class="text-xs text-stone-500 mt-2">Median unimproved 10–40 acre tract price across surveyed counties.</p>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-2xl border border-sand-300 shadow-2xs">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-stone-400">Water-Rights Premium</span>
+                                <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 text-xs font-bold">+28.5%</span>
+                            </div>
+                            <p class="font-display font-bold text-3xl text-forest-950 mt-2">1.28x <span class="text-sm font-normal text-stone-500">valuation</span></p>
+                            <p class="text-xs text-stone-500 mt-2">Parcels with live creek frontage, adjudicated wells, or pond access.</p>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-2xl border border-sand-300 shadow-2xs">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-stone-400">Avg. Days on Market</span>
+                                <span class="px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 text-xs font-bold">-9 Days</span>
+                            </div>
+                            <p class="font-display font-bold text-3xl text-forest-950 mt-2">42 Days</p>
+                            <p class="text-xs text-stone-500 mt-2">Parcels with completed perk tests and road frontage sell 40% faster.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl border border-sand-300">
+                        <h3 class="font-display font-bold text-lg text-forest-950 mb-4">Regional Price Per Acre Benchmarks</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="font-medium text-stone-700">Gallatin & Park County, MT (Ranch / Alpine)</span>
+                                    <span class="font-bold text-forest-900">$18,500 / ac</span>
+                                </div>
+                                <div class="w-full bg-sand-200 rounded-full h-2.5">
+                                    <div class="bg-forest-700 h-2.5 rounded-full" style="width: 85%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="font-medium text-stone-700">Hill Country, TX (Live Oak / Recreational)</span>
+                                    <span class="font-bold text-forest-900">$15,200 / ac</span>
+                                </div>
+                                <div class="w-full bg-sand-200 rounded-full h-2.5">
+                                    <div class="bg-amber-500 h-2.5 rounded-full" style="width: 72%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="font-medium text-stone-700">Nanyuki & Laikipia Corridor, KE (Agricultural / Safari)</span>
+                                    <span class="font-bold text-forest-900">$9,800 / ac</span>
+                                </div>
+                                <div class="w-full bg-sand-200 rounded-full h-2.5">
+                                    <div class="bg-emerald-600 h-2.5 rounded-full" style="width: 54%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="font-medium text-stone-700">Cumberland Plateau, TN (Timber / Homestead)</span>
+                                    <span class="font-bold text-forest-900">$7,400 / ac</span>
+                                </div>
+                                <div class="w-full bg-sand-200 rounded-full h-2.5">
+                                    <div class="bg-forest-500 h-2.5 rounded-full" style="width: 42%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
         </div>
-        <form onsubmit="processPayment(event)" style="display:grid; gap:10px;">
-            <div id="mpesaFields">
-                <input type="tel" id="mpesaPhone" placeholder="M-Pesa Phone Number (07XX XXX XXX)" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:6px;">
-            </div>
-            <div id="cardFields" style="display:none; gap:8px;">
-                <input type="text" placeholder="Cardholder Name" style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-                <input type="text" placeholder="Card Number" style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-            </div>
-            <button type="submit" class="apply-btn" style="background:#27ae60; font-size:16px;">Reserve Property</button>
-        </form>
     </div>
-</div>
 
-<div class="modal" id="addProductModal">
-    <div class="modal-content" style="max-width: 500px; padding: 30px;">
-        <button class="close-modal" onclick="closeModal('addProductModal')"><i class="fa fa-times"></i></button>
-        <h3 style="margin-bottom: 20px; text-align: center;">Add New Property Listing</h3>
-        <form id="addProductForm" style="display: grid; gap: 12px;">
-            <input type="text" id="addProdName" placeholder="Property Title (e.g. Modern Villa in Westlands)" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-            <select id="addProdPurpose" style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-                <option value="For Rent">For Rent</option>
-                <option value="For Sale">For Sale</option>
-            </select>
-            <select id="addProdCat" style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-                <option value="Apartment">Apartment</option>
-                <option value="Villa">Villa / House</option>
-                <option value="Townhouse">Townhouse</option>
-                <option value="Commercial">Commercial</option>
-            </select>
-            <input type="text" id="addProdLoc" placeholder="Location / Address" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-            <input type="number" id="addProdPrice" placeholder="Price (KSh)" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-            <input type="number" id="addProdBeds" placeholder="Bedrooms count" required style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-            <input type="number" id="addProdDiscount" min="0" max="100" value="0" placeholder="Discount % (Optional)" style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-            <input type="url" id="addProdImage" placeholder="Primary Image URL" style="padding:10px; border:1px solid #ddd; border-radius:6px;" required>
-            <input type="text" id="addProdGallery" placeholder="Additional Gallery Image URLs (comma-separated)" style="padding:10px; border:1px solid #ddd; border-radius:6px;">
-            <button type="submit" class="apply-btn" style="background:#e67e22;">Publish Listing</button>
-        </form>
+    <!-- PROPERTY DETAIL MODAL -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-stone-950/70 backdrop-blur-xs p-3 sm:p-6">
+        <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-2xl border border-sand-300 overflow-hidden my-4 animate-in fade-in zoom-in-95 duration-200">
+            
+            <!-- Modal Top Image Banner -->
+            <div class="relative h-64 sm:h-80 bg-forest-900">
+                <img id="modal-img" src="" alt="Land parcel view" onerror="this.src='https://placehold.co/1200x600/1f3d30/ffffff?text=Acreage+Panorama'" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
+                
+                <!-- Top Action Buttons -->
+                <div class="absolute top-4 right-4 flex items-center gap-2">
+                    <button id="modal-save-btn" onclick="toggleSaveCurrentModal()" class="p-2.5 rounded-full bg-white/90 hover:bg-white text-stone-800 shadow-md transition-all" title="Save Parcel">
+                        <i data-lucide="heart" class="w-5 h-5"></i>
+                    </button>
+                    <button onclick="closeDetailModal()" class="p-2.5 rounded-full bg-black/60 hover:bg-black text-white backdrop-blur-md transition-all" title="Close">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Title & Badges Overlay -->
+                <div class="absolute bottom-5 left-5 right-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-white">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                            <span id="modal-acreage-badge" class="px-3 py-1 rounded-full bg-amber-500 text-forest-950 font-bold text-xs shadow-sm">42.5 Acres</span>
+                            <span id="modal-type-badge" class="px-3 py-1 rounded-full bg-forest-800/90 border border-forest-600 text-sand-50 font-medium text-xs">Forest/Ranch</span>
+                            <span id="modal-parcel-id" class="px-2.5 py-1 rounded-full bg-black/50 text-stone-200 font-mono text-[11px]">APN #442-891-04</span>
+                        </div>
+                        <h2 id="modal-title" class="font-display font-bold text-2xl sm:text-3xl leading-tight"> Bridger Creek Timber & Meadow Ranch</h2>
+                        <p id="modal-location" class="text-sm text-stone-200 flex items-center gap-1.5 mt-1">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-amber-400"></i>
+                            <span>Bozeman, Gallatin County, Montana</span>
+                        </p>
+                    </div>
+                    <div class="sm:text-right bg-black/45 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-white/15">
+                        <span id="modal-price" class="font-display font-bold text-2xl sm:text-3xl text-white block">$785,000</span>
+                        <span id="modal-ppa" class="text-xs text-amber-300 font-medium">$18,470 / acre</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Body Two-Column Grid -->
+            <div class="p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Left 2 Columns: Specs, Description, Topography, Financing Calculator -->
+                <div class="lg:col-span-2 space-y-6">
+                    
+                    <!-- Key Parcel Metrics Strip -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-sand-100 p-4 rounded-2xl border border-sand-200">
+                        <div>
+                            <span class="text-[11px] uppercase tracking-wider text-stone-400 font-semibold block">Total Size</span>
+                            <span id="modal-spec-acres" class="font-bold text-forest-950 text-sm">42.50 Acres</span>
+                        </div>
+                        <div>
+                            <span class="text-[11px] uppercase tracking-wider text-stone-400 font-semibold block">Zoning Code</span>
+                            <span id="modal-spec-zoning" class="font-bold text-forest-950 text-sm">AG-20 / Rural</span>
+                        </div>
+                        <div>
+                            <span class="text-[11px] uppercase tracking-wider text-stone-400 font-semibold block">Topography</span>
+                            <span id="modal-spec-topo" class="font-bold text-forest-950 text-sm">Rolling & Creek</span>
+                        </div>
+                        <div>
+                            <span class="text-[11px] uppercase tracking-wider text-stone-400 font-semibold block">Elevation</span>
+                            <span id="modal-spec-elev" class="font-bold text-forest-950 text-sm">5,420 ft</span>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-forest-950 mb-2">Land & Boundary Overview</h3>
+                        <p id="modal-desc" class="text-sm text-stone-600 leading-relaxed"></p>
+                    </div>
+
+                    <!-- Utilities & Features Tags -->
+                    <div>
+                        <h3 class="font-display font-bold text-sm uppercase tracking-wider text-stone-500 mb-3">Utilities, Access & Improvements</h3>
+                        <div id="modal-features" class="flex flex-wrap gap-2"></div>
+                    </div>
+
+                    <!-- Interactive Land Financing Calculator -->
+                    <div class="bg-forest-50/70 border border-forest-200 rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-lg bg-forest-800 text-white flex items-center justify-center">
+                                    <i data-lucide="calculator" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-display font-bold text-base text-forest-950">Land & Acreage Payment Estimator</h4>
+                                    <p class="text-xs text-stone-500">Estimate monthly payments for raw or improved land loans</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-[11px] text-stone-500 block">Est. Monthly</span>
+                                <span id="calc-monthly-output" class="font-display font-bold text-xl text-forest-800">$4,420/mo</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-stone-600 font-medium">Down Payment</span>
+                                    <span id="calc-down-label" class="font-bold text-forest-900">25%</span>
+                                </div>
+                                <input type="range" id="calc-down" min="10" max="60" step="5" value="25" oninput="recalculateLoan()" class="w-full accent-forest-700 cursor-pointer">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-stone-600 font-medium">Interest Rate</span>
+                                    <span id="calc-rate-label" class="font-bold text-forest-900">7.25%</span>
+                                </div>
+                                <input type="range" id="calc-rate" min="4.5" max="11" step="0.25" value="7.25" oninput="recalculateLoan()" class="w-full accent-forest-700 cursor-pointer">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="text-stone-600 font-medium">Loan Term</span>
+                                    <span id="calc-term-label" class="font-bold text-forest-900">20 Yrs</span>
+                                </div>
+                                <input type="range" id="calc-term" min="5" max="30" step="5" value="20" oninput="recalculateLoan()" class="w-full accent-forest-700 cursor-pointer">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Inquire / Schedule Site Visit Form -->
+                <div class="bg-sand-50 border border-sand-300 rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 pb-4 border-b border-sand-200">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=150&q=80" onerror="this.src='https://placehold.co/100x100/2b5140/ffffff?text=Agent'" alt="Land Broker" class="w-12 h-12 rounded-full object-cover border-2 border-amber-400">
+                            <div>
+                                <span class="text-[10px] uppercase tracking-wider font-bold text-amber-600 block">Senior Land Broker</span>
+                                <h4 class="font-display font-bold text-base text-forest-950">Garrett Vance, ALC</h4>
+                                <span class="text-xs text-stone-500">Accredited Land Consultant</span>
+                            </div>
+                        </div>
+
+                        <form onsubmit="handleInquirySubmit(event)" class="mt-4 space-y-3">
+                            <h5 class="font-semibold text-sm text-forest-950">Inquire or Schedule Site Walk</h5>
+                            
+                            <div>
+                                <input type="text" required placeholder="Your Full Name" class="w-full bg-white border border-sand-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest-700">
+                            </div>
+                            <div>
+                                <input type="email" required placeholder="Email Address" class="w-full bg-white border border-sand-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest-700">
+                            </div>
+                            <div>
+                                <input type="tel" placeholder="Phone Number (for gate codes)" class="w-full bg-white border border-sand-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest-700">
+                            </div>
+                            <div>
+                                <select class="w-full bg-white border border-sand-300 rounded-xl px-3.5 py-2.5 text-sm text-stone-700 focus:outline-none focus:border-forest-700">
+                                    <option value="visit">Request Guided UTV / Site Walk</option>
+                                    <option value="plat">Request Survey Plat & Soil Report</option>
+                                    <option value="financing">Ask About Owner Financing Terms</option>
+                                    <option value="offer">Submit Letter of Intent / Offer</option>
+                                </select>
+                            </div>
+                            <div>
+                                <textarea rows="2" placeholder="Questions about well depth, easements, or timber..." class="w-full bg-white border border-sand-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-forest-700"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-3 px-4 bg-forest-800 hover:bg-forest-900 text-white font-semibold text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
+                                <i data-lucide="calendar-check" class="w-4 h-4 text-amber-400"></i>
+                                <span>Send Parcel Inquiry</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <p class="text-[11px] text-stone-400 text-center mt-4">Includes complimentary GIS shapefile & county tax history packet.</p>
+                </div>
+            </div>
+        </div>
     </div>
-</div>
 
-<div class="floating-social-container">
-    <a href="https://wa.me/254700000000?text=Hello%20Haven%20Real%20Estate,%20I%20have%20an%20inquiry%20about%20a%20property." target="_blank" class="floating-btn btn-whatsapp" title="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-    <a href="https://instagram.com" target="_blank" class="floating-btn btn-instagram" title="Follow on Instagram"><i class="fa-brands fa-instagram"></i></a>
-    <a href="https://facebook.com" target="_blank" class="floating-btn btn-facebook" title="Follow on Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-    <a href="https://x.com" target="_blank" class="floating-btn btn-x" title="Follow on X"><i class="fa-brands fa-x-twitter"></i></a>
-</div>
+    <!-- SELL YOUR LAND / LIST ACREAGE MODAL -->
+    <div id="sell-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-stone-950/70 backdrop-blur-xs p-3 sm:p-6">
+        <div class="max-w-xl mx-auto bg-white rounded-3xl shadow-2xl border border-sand-300 overflow-hidden my-8">
+            <div class="bg-forest-950 text-white px-6 py-5 flex items-center justify-between">
+                <div>
+                    <span class="text-[11px] uppercase tracking-widest text-amber-400 font-semibold">Landowner Portal</span>
+                    <h3 class="font-display font-bold text-xl">List Your Acreage for Sale</h3>
+                </div>
+                <button onclick="closeSellModal()" class="p-2 rounded-full bg-forest-900 hover:bg-forest-800 text-forest-200">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
 
-<footer>
-    <div class="footer-content">
-        <div class="footer-section">
-            <h4>About Haven Real Estate</h4>
-            <p>Premier real estate agency offering trusted property management, luxury rentals, residential sales, and commercial leasing.</p>
-        </div>
-        <div class="footer-section">
-            <h4>Quick Links</h4>
-            <ul>
-                <li><a href="#" onclick="showPage('sale')">Homes For Sale</a></li>
-                <li><a href="#" onclick="showPage('rent')">Apartments For Rent</a></li>
-                <li><a href="#" onclick="showPage('valuation')">Property Valuation</a></li>
-                <li><a href="#" onclick="showPage('contact')">Find an Agent</a></li>
-            </ul>
-        </div>
-        <div class="footer-section">
-            <h4>Agency Desk</h4>
-            <p><i class="fa fa-phone"></i> +254 (0) 700 000 000</p>
-            <p><i class="fa fa-envelope"></i> info@havenrealestate.com</p>
+            <form onsubmit="handleNewParcelSubmit(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Listing Title</label>
+                    <input type="text" id="sell-title" required placeholder="e.g., Sunset Ridge 25-Acre Homestead" class="w-full bg-sand-50 border border-sand-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest-700">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Region / State</label>
+                        <select id="sell-region" class="w-full bg-sand-50 border border-sand-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest-700">
+                            <option value="Montana">Montana</option>
+                            <option value="Texas">Texas</option>
+                            <option value="Oregon">Oregon</option>
+                            <option value="Colorado">Colorado</option>
+                            <option value="Tennessee">Tennessee</option>
+                            <option value="Kenya">Kenya (Rift Valley / Nanyuki)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">County & Town</label>
+                        <input type="text" id="sell-location" required placeholder="e.g., Livingston, Park County" class="w-full bg-sand-50 border border-sand-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest-700">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Acreage (Acres)</label>
+                        <input type="number" step="0.1" min="0.5" id="sell-acres" required placeholder="25.0" class="w-full bg-sand-50 border border-sand-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest-700">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Asking Price ($)</label>
+                        <input type="number" min="5000" id="sell-price" required placeholder="320000" class="w-full bg-sand-50 border border-sand-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest-700">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Land Type</label>
+                        <select id="sell-type" class="w-full bg-sand-50 border border-sand-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest-700">
+                            <option value="Residential">Residential</option>
+                            <option value="Agricultural">Agricultural</option>
+                            <option value="Forest/Ranch">Forest/Ranch</option>
+                            <option value="Commercial">Commercial</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1.5">Available Utilities & Attributes</label>
+                    <div class="flex flex-wrap gap-3 text-xs">
+                        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" name="sell-feat" value="Water Access" checked class="rounded text-forest-700"> Water Access</label>
+                        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" name="sell-feat" value="Electricity" class="rounded text-forest-700"> Electricity</label>
+                        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" name="sell-feat" value="Paved Road" checked class="rounded text-forest-700"> Paved Road</label>
+                        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" name="sell-feat" value="Fenced" class="rounded text-forest-700"> Fenced</label>
+                        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" name="sell-feat" value="Owner Financing" class="rounded text-forest-700"> Owner Financing</label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Parcel Description</label>
+                    <textarea id="sell-desc" rows="3" required placeholder="Describe soil quality, road frontage, views, timber, or water rights..." class="w-full bg-sand-50 border border-sand-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-forest-700"></textarea>
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-3">
+                    <button type="button" onclick="closeSellModal()" class="px-4 py-2.5 rounded-xl text-sm font-medium text-stone-600 hover:bg-sand-100">Cancel</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-forest-950 font-bold text-sm shadow-md transition-colors">
+                        Publish Parcel Listing
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
-    <div class="footer-bottom">&copy; 2026 Haven Real Estate & Property Management. All Rights Reserved.</div>
-</footer>
 
-<script>
-const products = [
-    { id: 1, name: "Luxury 3-Bed Apartment", purpose: "For Rent", category: "Apartment", location: "Kilimani, Nairobi", bedrooms: 3, rating: 5, basePrice: 120000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 2, name: "Modern 4-Bed Executive Villa", purpose: "For Sale", category: "Villa", location: "Karen, Nairobi", bedrooms: 4, rating: 5, basePrice: 45000000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=1000"] },
-    { id: 3, name: "Cozy 1-Bedroom Studio", purpose: "For Rent", category: "Apartment", location: "Westlands, Nairobi", bedrooms: 1, rating: 4, basePrice: 45000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1000"] },
-    { id: 4, name: "Spacious Gated Townhouse", purpose: "For Sale", category: "Townhouse", location: "Lavington, Nairobi", bedrooms: 4, rating: 5, basePrice: 32000000, discount: 10, inStock: true, images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000"] },
-    { id: 5, name: "Prime Commercial Office Space", purpose: "For Rent", category: "Commercial", location: "Upper Hill, Nairobi", bedrooms: 0, rating: 4, basePrice: 250000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000"] },
-    { id: 6, name: "Beachfront Holiday Cottage", purpose: "For Sale", category: "Villa", location: "Diani, Mombasa", bedrooms: 3, rating: 5, basePrice: 28000000, discount: 0, inStock: false, images: ["https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1000"] },
-    { id: 7, name: "Modern 2-Bedroom Apartment", purpose: "For Rent", category: "Apartment", location: "Kilimani, Nairobi", bedrooms: 2, rating: 4, basePrice: 85000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 8, name: "Luxury Penthouse Suite", purpose: "For Rent", category: "Apartment", location: "Westlands, Nairobi", bedrooms: 3, rating: 5, basePrice: 250000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1000"] },
-    { id: 9, name: "Executive 5-Bed Mansion", purpose: "For Sale", category: "Villa", location: "Runda, Nairobi", bedrooms: 5, rating: 5, basePrice: 85000000, discount: 10, inStock: true, images: ["https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=1000"] },
-    { id: 10, name: "Affordable 1-Bed Apartment", purpose: "For Rent", category: "Apartment", location: "Kasarani, Nairobi", bedrooms: 1, rating: 4, basePrice: 25000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1000"] },
-    { id: 11, name: "Suburban 3-Bed Townhouse", purpose: "For Sale", category: "Townhouse", location: "Kiambu Road, Kiambu", bedrooms: 3, rating: 4, basePrice: 18000000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000"] },
-    { id: 12, name: "Furnished Studio Apartment", purpose: "For Rent", category: "Apartment", location: "Kilimani, Nairobi", bedrooms: 1, rating: 5, basePrice: 60000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 13, name: "Spacious 4-Bed Maisonette", purpose: "For Sale", category: "Townhouse", location: "Langata, Nairobi", bedrooms: 4, rating: 4, basePrice: 24000000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000"] },
-    { id: 14, name: "High-End Office Floor", purpose: "For Rent", category: "Commercial", location: "Westlands, Nairobi", bedrooms: 0, rating: 5, basePrice: 450000, discount: 10, inStock: true, images: ["https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000"] },
-    { id: 15, name: "Coastal 4-Bed Beach Villa", purpose: "For Sale", category: "Villa", location: "Nyali, Mombasa", bedrooms: 4, rating: 5, basePrice: 55000000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1000"] },
-    { id: 16, name: "Compact 2-Bed Townhouse", purpose: "For Rent", category: "Townhouse", location: "Syokimau, Machakos", bedrooms: 2, rating: 4, basePrice: 40000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000"] },
-    { id: 17, name: "Luxury 3-Bed Duplex", purpose: "For Sale", category: "Apartment", location: "Kileleshwa, Nairobi", bedrooms: 3, rating: 5, basePrice: 29000000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 18, name: "Open Plan Retail Shop Space", purpose: "For Rent", category: "Commercial", location: "CBD, Nairobi", bedrooms: 0, rating: 3, basePrice: 150000, discount: 0, inStock: false, images: ["https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000"] },
-    { id: 19, name: "Scenic 5-Bed Country Villa", purpose: "For Sale", category: "Villa", location: "Karen, Nairobi", bedrooms: 5, rating: 5, basePrice: 95000000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=1000"] },
-    { id: 20, name: "Modern 3-Bed Apartment", purpose: "For Rent", category: "Apartment", location: "Lavington, Nairobi", bedrooms: 3, rating: 5, basePrice: 140000, discount: 10, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 21, name: "Cozy 2-Bed Cottage", purpose: "For Rent", category: "Villa", location: "Naivasha, Nakuru", bedrooms: 2, rating: 4, basePrice: 70000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1000"] },
-    { id: 22, name: "Gated Community 4-Bed House", purpose: "For Sale", category: "Townhouse", location: "Thika Road, Ruiru", bedrooms: 4, rating: 4, basePrice: 15000000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000"] },
-    { id: 23, name: "Executive 1-Bed Apartment", purpose: "For Rent", category: "Apartment", location: "Kilimani, Nairobi", bedrooms: 1, rating: 5, basePrice: 55000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1000"] },
-    { id: 24, name: "Prime Warehouse Space", purpose: "For Rent", category: "Commercial", location: "Industrial Area, Nairobi", bedrooms: 0, rating: 4, basePrice: 350000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000"] },
-    { id: 25, name: "Luxury 4-Bed Townhouse", purpose: "For Sale", category: "Townhouse", location: "Lavington, Nairobi", bedrooms: 4, rating: 5, basePrice: 38000000, discount: 8, inStock: true, images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000"] },
-    { id: 26, name: "Spacious 3-Bed Apartment", purpose: "For Rent", category: "Apartment", location: "Parklands, Nairobi", bedrooms: 3, rating: 4, basePrice: 95000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 27, name: "Magnificent 6-Bed Villa", purpose: "For Sale", category: "Villa", location: "Muthaiga, Nairobi", bedrooms: 6, rating: 5, basePrice: 120000000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=1000"] },
-    { id: 28, name: "Affordable 2-Bed Apartment", purpose: "For Rent", category: "Apartment", location: "Ruiru, Kiambu", bedrooms: 2, rating: 3, basePrice: 30000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 29, name: "Contemporary 3-Bed Villa", purpose: "For Sale", category: "Villa", location: "Kitengela, Kajiado", bedrooms: 3, rating: 4, basePrice: 12500000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=1000"] },
-    { id: 30, name: "Studio Apartment with Balcony", purpose: "For Rent", category: "Apartment", location: "Westlands, Nairobi", bedrooms: 1, rating: 5, basePrice: 50000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1000"] },
-    { id: 31, name: "Commercial Showroom Space", purpose: "For Rent", category: "Commercial", location: "Mombasa Road, Nairobi", bedrooms: 0, rating: 4, basePrice: 400000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000"] },
-    { id: 32, name: "Elegant 4-Bed Townhouse", purpose: "For Sale", category: "Townhouse", location: "Kilimani, Nairobi", bedrooms: 4, rating: 5, basePrice: 42000000, discount: 10, inStock: true, images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000"] },
-    { id: 33, name: "Cozy 3-Bed Apartment", purpose: "For Rent", category: "Apartment", location: "Kileleshwa, Nairobi", bedrooms: 3, rating: 4, basePrice: 110000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 34, name: "Beachfront 3-Bed Apartment", purpose: "For Sale", category: "Apartment", location: "Diani, Mombasa", bedrooms: 3, rating: 5, basePrice: 22000000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1000"] },
-    { id: 35, name: "Standard 2-Bed Apartment", purpose: "For Rent", category: "Apartment", location: "South B, Nairobi", bedrooms: 2, rating: 3, basePrice: 45000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 36, name: "Luxury 5-Bed Villa", purpose: "For Sale", category: "Villa", location: "Karen, Nairobi", bedrooms: 5, rating: 5, basePrice: 75000000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=1000"] },
-    { id: 37, name: "Serviced 1-Bed Apartment", purpose: "For Rent", category: "Apartment", location: "Westlands, Nairobi", bedrooms: 1, rating: 5, basePrice: 75000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1000"] },
-    { id: 38, name: "Executive Townhouse 4-Bed", purpose: "For Sale", category: "Townhouse", location: "Lavington, Nairobi", bedrooms: 4, rating: 5, basePrice: 35000000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000"] },
-    { id: 39, name: "Small Office Suite", purpose: "For Rent", category: "Commercial", location: "Upper Hill, Nairobi", bedrooms: 0, rating: 4, basePrice: 90000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000"] },
-    { id: 40, name: "Modern 3-Bed Maisonette", purpose: "For Sale", category: "Townhouse", location: "Syokimau, Machakos", bedrooms: 3, rating: 4, basePrice: 13500000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000"] },
-    { id: 41, name: "Furnished 2-Bed Apartment", purpose: "For Rent", category: "Apartment", location: "Kilimani, Nairobi", bedrooms: 2, rating: 5, basePrice: 130000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 42, name: "Exclusive 4-Bed Villa", purpose: "For Sale", category: "Villa", location: "Runda, Nairobi", bedrooms: 4, rating: 5, basePrice: 80000000, discount: 10, inStock: true, images: ["https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=1000"] },
-    { id: 43, name: "Budget Studio Apartment", purpose: "For Rent", category: "Apartment", location: "Kahawa West, Nairobi", bedrooms: 1, rating: 3, basePrice: 18000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1000"] },
-    { id: 44, name: "Commercial Plaza Whole Floor", purpose: "For Rent", category: "Commercial", location: "CBD, Nairobi", bedrooms: 0, rating: 4, basePrice: 600000, discount: 15, inStock: true, images: ["https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000"] },
-    { id: 45, name: "Charming 3-Bed Cottage", purpose: "For Sale", category: "Villa", location: "Nanyuki, Laikipia", bedrooms: 3, rating: 5, basePrice: 19000000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1000"] },
-    { id: 46, name: "Spacious 2-Bed Apartment", purpose: "For Rent", category: "Apartment", location: "Kileleshwa, Nairobi", bedrooms: 2, rating: 4, basePrice: 75000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 47, name: "Luxury Townhouse 5-Bed", purpose: "For Sale", category: "Townhouse", location: "Muthaiga, Nairobi", bedrooms: 5, rating: 5, basePrice: 65000000, discount: 0, inStock: false, images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000"] },
-    { id: 48, name: "Standard 3-Bed Apartment", purpose: "For Rent", category: "Apartment", location: "Ngong Road, Nairobi", bedrooms: 3, rating: 4, basePrice: 65000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 49, name: "Executive 3-Bed Apartment", purpose: "For Rent", category: "Apartment", location: "Westlands, Nairobi", bedrooms: 3, rating: 5, basePrice: 160000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 50, name: "Modern 4-Bed Townhouse", purpose: "For Sale", category: "Townhouse", location: "Kiambu Road, Kiambu", bedrooms: 4, rating: 5, basePrice: 22000000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000"] },
-    { id: 51, name: "Cozy 1-Bed Apartment", purpose: "For Rent", category: "Apartment", location: "Thika Road, Nairobi", bedrooms: 1, rating: 4, basePrice: 28000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1000"] },
-    { id: 52, name: "Grand 6-Bed Mansion", purpose: "For Sale", category: "Villa", location: "Karen, Nairobi", bedrooms: 6, rating: 5, basePrice: 110000000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=1000"] },
-    { id: 53, name: "Retail Store Space", purpose: "For Rent", category: "Commercial", location: "Westlands, Nairobi", bedrooms: 0, rating: 4, basePrice: 200000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000"] },
-    { id: 54, name: "Affordable 3-Bed House", purpose: "For Sale", category: "Townhouse", location: "Athi River, Machakos", bedrooms: 3, rating: 4, basePrice: 9500000, discount: 10, inStock: true, images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000"] },
-    { id: 55, name: "Luxury 2-Bed Apartment", purpose: "For Rent", category: "Apartment", location: "Kilimani, Nairobi", bedrooms: 2, rating: 5, basePrice: 95000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 56, name: "Beachfront Luxury Villa", purpose: "For Sale", category: "Villa", location: "Malindi, Kilifi", bedrooms: 4, rating: 5, basePrice: 48000000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1000"] },
-    { id: 57, name: "Furnished 1-Bed Studio", purpose: "For Rent", category: "Apartment", location: "Lavington, Nairobi", bedrooms: 1, rating: 4, basePrice: 65000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1000"] },
-    { id: 58, name: "Commercial Office Block", purpose: "For Sale", category: "Commercial", location: "Upper Hill, Nairobi", bedrooms: 0, rating: 5, basePrice: 250000000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000"] },
-    { id: 59, name: "Contemporary 4-Bed Townhouse", purpose: "For Sale", category: "Townhouse", location: "Lavington, Nairobi", bedrooms: 4, rating: 5, basePrice: 34000000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000"] },
-    { id: 60, name: "Spacious 3-Bed Apartment", purpose: "For Rent", category: "Apartment", location: "Riverside, Nairobi", bedrooms: 3, rating: 5, basePrice: 150000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 61, name: "Cozy 2-Bed Apartment", purpose: "For Rent", category: "Apartment", location: "South C, Nairobi", bedrooms: 2, rating: 4, basePrice: 50000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 62, name: "Executive 4-Bed Villa", purpose: "For Sale", category: "Villa", location: "Karen, Nairobi", bedrooms: 4, rating: 5, basePrice: 68000000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=1000"] },
-    { id: 63, name: "Budget 1-Bed Apartment", purpose: "For Rent", category: "Apartment", location: "Embakasi, Nairobi", bedrooms: 1, rating: 3, basePrice: 20000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1000"] },
-    { id: 64, name: "Modern Office Suite", purpose: "For Rent", category: "Commercial", location: "Parklands, Nairobi", bedrooms: 0, rating: 4, basePrice: 120000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000"] },
-    { id: 65, name: "Luxury 3-Bed Townhouse", purpose: "For Sale", category: "Townhouse", location: "Runda, Nairobi", bedrooms: 3, rating: 5, basePrice: 26000000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000"] },
-    { id: 66, name: "High-Floor 2-Bed Apartment", purpose: "For Rent", category: "Apartment", location: "Westlands, Nairobi", bedrooms: 2, rating: 5, basePrice: 90000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 67, name: "Charming 4-Bed Villa", purpose: "For Sale", category: "Villa", location: "Naivasha, Nakuru", bedrooms: 4, rating: 5, basePrice: 35000000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1000"] },
-    { id: 68, name: "Standard Studio Apartment", purpose: "For Rent", category: "Apartment", location: "Juja, Kiambu", bedrooms: 1, rating: 3, basePrice: 15000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1000"] },
-    { id: 69, name: "Prime Commercial Land & Building", purpose: "For Sale", category: "Commercial", location: "Nakuru Town, Nakuru", bedrooms: 0, rating: 4, basePrice: 150000000, discount: 10, inStock: true, images: ["https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000"] },
-    { id: 70, name: "Elegant 3-Bed Apartment", purpose: "For Rent", category: "Apartment", location: "Kilimani, Nairobi", bedrooms: 3, rating: 5, basePrice: 130000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 71, name: "Modern 3-Bed Townhouse", purpose: "For Sale", category: "Townhouse", location: "Syokimau, Machakos", bedrooms: 3, rating: 4, basePrice: 14000000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000"] },
-    { id: 72, name: "Luxury Penthouse", purpose: "For Rent", category: "Apartment", location: "Upper Hill, Nairobi", bedrooms: 4, rating: 5, basePrice: 300000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1000"] },
-    { id: 73, name: "Cozy 2-Bed Townhouse", purpose: "For Sale", category: "Townhouse", location: "Kitengela, Kajiado", bedrooms: 2, rating: 4, basePrice: 8500000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000"] },
-    { id: 74, name: "Furnished 3-Bed Apartment", purpose: "For Rent", category: "Apartment", location: "Westlands, Nairobi", bedrooms: 3, rating: 5, basePrice: 180000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 75, name: "Grand 5-Bed Villa", purpose: "For Sale", category: "Villa", location: "Loresho, Nairobi", bedrooms: 5, rating: 5, basePrice: 90000000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=1000"] },
-    { id: 76, name: "Standard 1-Bed Apartment", purpose: "For Rent", category: "Apartment", location: "Kileleshwa, Nairobi", bedrooms: 1, rating: 4, basePrice: 45000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1000"] },
-    { id: 77, name: "Warehouse & Office Block", purpose: "For Rent", category: "Commercial", location: "Mombasa Road, Nairobi", bedrooms: 0, rating: 4, basePrice: 500000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000"] },
-    { id: 78, name: "Exquisite 4-Bed Townhouse", purpose: "For Sale", category: "Townhouse", location: "Karen, Nairobi", bedrooms: 4, rating: 5, basePrice: 40000000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000"] },
-    { id: 79, name: "Spacious 2-Bed Apartment", purpose: "For Rent", category: "Apartment", location: "Parklands, Nairobi", bedrooms: 2, rating: 4, basePrice: 65000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 80, name: "Beachfront 2-Bed Apartment", purpose: "For Sale", category: "Apartment", location: "Nyali, Mombasa", bedrooms: 2, rating: 5, basePrice: 16000000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1000"] },
-    { id: 81, name: "Executive Studio", purpose: "For Rent", category: "Apartment", location: "Kilimani, Nairobi", bedrooms: 1, rating: 5, basePrice: 55000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1000"] },
-    { id: 82, name: "Modern 4-Bed Villa", purpose: "For Sale", category: "Villa", location: "Runda, Nairobi", bedrooms: 4, rating: 5, basePrice: 85000000, discount: 10, inStock: true, images: ["https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=1000"] },
-    { id: 83, name: "Retail Shop Unit", purpose: "For Rent", category: "Commercial", location: "CBD, Nairobi", bedrooms: 0, rating: 3, basePrice: 80000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000"] },
-    { id: 84, name: "Affordable 2-Bed Townhouse", purpose: "For Sale", category: "Townhouse", location: "Ruiru, Kiambu", bedrooms: 2, rating: 4, basePrice: 7500000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000"] },
-    { id: 85, name: "Luxury 3-Bed Apartment", purpose: "For Rent", category: "Apartment", location: "Lavington, Nairobi", bedrooms: 3, rating: 5, basePrice: 135000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 86, name: "Cozy 3-Bed Villa", purpose: "For Sale", category: "Villa", location: "Malindi, Kilifi", bedrooms: 3, rating: 4, basePrice: 24000000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1000"] },
-    { id: 87, name: "Standard 2-Bed Apartment", purpose: "For Rent", category: "Apartment", location: "Kahawa Sukari, Nairobi", bedrooms: 2, rating: 3, basePrice: 35000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 88, name: "Prime Office Suite", purpose: "For Rent", category: "Commercial", location: "Westlands, Nairobi", bedrooms: 0, rating: 5, basePrice: 180000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000"] },
-    { id: 89, name: "Elegant 5-Bed Townhouse", purpose: "For Sale", category: "Townhouse", location: "Karen, Nairobi", bedrooms: 5, rating: 5, basePrice: 50000000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000"] },
-    { id: 90, name: "Furnished 2-Bed Apartment", purpose: "For Rent", category: "Apartment", location: "Kilimani, Nairobi", bedrooms: 2, rating: 5, basePrice: 110000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 91, name: "Magnificent 4-Bed Villa", purpose: "For Sale", category: "Villa", location: "Muthaiga, Nairobi", bedrooms: 4, rating: 5, basePrice: 95000000, discount: 0, inStock: false, images: ["https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=1000"] },
-    { id: 92, name: "Cozy 1-Bed Apartment", purpose: "For Rent", category: "Apartment", location: "South B, Nairobi", bedrooms: 1, rating: 4, basePrice: 30000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1000"] },
-    { id: 93, name: "Commercial Banking Hall Space", purpose: "For Rent", category: "Commercial", location: "CBD, Nairobi", bedrooms: 0, rating: 5, basePrice: 800000, discount: 10, inStock: true, images: ["https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000"] },
-    { id: 94, name: "Modern 3-Bed Townhouse", purpose: "For Sale", category: "Townhouse", location: "Ngong, Kajiado", bedrooms: 3, rating: 4, basePrice: 11000000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000"] },
-    { id: 95, name: "Luxury 3-Bed Apartment", purpose: "For Rent", category: "Apartment", location: "Riverside, Nairobi", bedrooms: 3, rating: 5, basePrice: 160000, discount: 5, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 96, name: "Beachfront 4-Bed Villa", purpose: "For Sale", category: "Villa", location: "Diani, Mombasa", bedrooms: 4, rating: 5, basePrice: 60000000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1000"] },
-    { id: 97, name: "Standard Studio", purpose: "For Rent", category: "Apartment", location: "Roysambu, Nairobi", bedrooms: 1, rating: 3, basePrice: 22000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1000"] },
-    { id: 98, name: "Executive 4-Bed Maisonette", purpose: "For Sale", category: "Townhouse", location: "Langata, Nairobi", bedrooms: 4, rating: 5, basePrice: 26000000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000"] },
-    { id: 99, name: "Spacious 2-Bed Apartment", purpose: "For Rent", category: "Apartment", location: "Kileleshwa, Nairobi", bedrooms: 2, rating: 4, basePrice: 70000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1000"] },
-    { id: 100, name: "Penthouse Luxury Suite", purpose: "For Rent", category: "Apartment", location: "Westlands, Nairobi", bedrooms: 3, rating: 5, basePrice: 280000, discount: 0, inStock: true, images: ["https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1000"] }
-];
-
-
-let employees = [
-    { id: 101, name: "Sarah Wanjiku", email: "sarah@havenrealestate.com", phone: "+254711000111", role: "Salesperson", rate: 3.0, status: "active", created_at: "2026-01-15" },
-    { id: 102, name: "Michael Ochieng", email: "michael@havenrealestate.com", phone: "+254722000222", role: "Salesperson", rate: 2.5, status: "active", created_at: "2026-02-01" },
-    { id: 100, name: "Main Admin", email: "admin@haven.com", phone: "+254700000000", role: "Admin", rate: 5.0, status: "active", created_at: "2026-01-01" }
-];
-
-let invoices = [
-    { id: "RE-9001", customer: "James Kariuki", product: "Luxury 3-Bed Apartment (Rent)", salesRep: "Sarah Wanjiku", amount: 120000, status: "Paid" },
-    { id: "RE-9002", customer: "Grace Mutua", product: "Modern 4-Bed Villa (Sale)", salesRep: "Michael Ochieng", amount: 42750000, status: "Pending Escrow" }
-];
-
-let inquiriesList = [
-    {
-        id: "INQ-201",
-        customer_name: "David Kimani",
-        customer_email: "david@gmail.com",
-        phone: "0712345678",
-        message: "Inquiring about KCB Bank mortgage options for Villa #2 in Karen.",
-        status: "Pending",
-        assigned_to: 101,
-        response_message: "",
-        answered_at: null
-    },
-    {
-        id: "INQ-202",
-        customer_name: "Anita Cherono",
-        customer_email: "anita@yahoo.com",
-        phone: "0723456789",
-        message: "When can I schedule a tour for the Cozy Studio Apartment in Westlands?",
-        status: "Answered",
-        assigned_to: 102,
-        response_message: "Hello Anita, we have tours open on Tuesdays and Thursdays at 10 AM.",
-        answered_at: "2026-07-22 14:30"
-    }
-];
-
-let galleryMedia = [
-    { id: 1, title: "Modern Luxury Kitchen", image_url: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=1000", category: "Product Showcase", status: "published", created_at: "2026-06-01" },
-    { id: 2, title: "Annual Property Expo 2026", image_url: "https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=1000", category: "Events", status: "published", created_at: "2026-06-15" },
-    { id: 3, title: "Karen Villa Handover Project", image_url: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000", category: "Recent Projects", status: "draft", created_at: "2026-07-02" }
-];
-
-let cart = [];
-let selectedPaymentMethod = 'mpesa';
-
-function getEffectivePrice(item) {
-    return Math.round(item.basePrice * (1 - (item.discount || 0) / 100));
-}
-
-function renderProducts(list){
-    const grid = document.getElementById("itemGrid");
-    if(!grid) return;
-    grid.innerHTML = "";
-    if(list.length === 0) {
-        grid.innerHTML = `<div style="grid-column: 1/-1; padding: 40px; text-align:center; color:#888;">No property listings match your selected parameters.</div>`;
-        return;
-    }
-    list.forEach((item) => {
-        const effPrice = getEffectivePrice(item);
-        const hasDiscount = item.discount > 0;
-        const priceLabel = item.purpose === "For Rent" ? "/ month" : "";
-
-        grid.innerHTML += `
-        <div class="item-card">
-            <div class="type-badge">${item.purpose}</div>
-            <img src="${item.images[0]}" class="item-image">
-            <div class="card-body">
-                <div class="item-title">${item.name}</div>
-                <div class="location-text"><i class="fa fa-map-marker-alt" style="color:#e67e22;"></i> ${item.location}</div>
-                <div class="stars">${'★'.repeat(item.rating)}${'☆'.repeat(5 - item.rating)}</div>
-                <div style="margin-bottom:10px;">
-                    <span style="font-size:18px; font-weight:bold; color:#e67e22;">KSh ${effPrice.toLocaleString()} ${priceLabel}</span>
-                    ${hasDiscount ? `<span style="font-size:13px; color:#888; text-decoration:line-through; margin-left:8px;">KSh ${item.basePrice.toLocaleString()}</span>` : ''}
+    <!-- CONTACT SPECIALIST MODAL -->
+    <div id="contact-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-stone-950/70 backdrop-blur-xs p-3 sm:p-6">
+        <div class="max-w-md mx-auto bg-white rounded-3xl shadow-2xl border border-sand-300 overflow-hidden my-12">
+            <div class="bg-forest-900 text-white px-6 py-5 flex items-center justify-between">
+                <div>
+                    <h3 class="font-display font-bold text-lg">Speak With a Land Specialist</h3>
+                    <p class="text-xs text-forest-300">1031 Exchanges, Timber Cruises & Water Rights</p>
                 </div>
-                <div class="item-info">
-                    <div><i class="fa fa-home"></i> ${item.category}</div>
-                    <div><i class="fa fa-bed"></i> ${item.bedrooms > 0 ? item.bedrooms + ' Beds' : 'N/A'}</div>
-                </div>
-                <div class="card-buttons">
-                    <button class="add-cart-btn" onclick="addToCart(${item.id})"><i class="fa fa-heart"></i> Save</button>
-                    <button class="view-btn" onclick="openModal(${item.id})">Details & Gallery</button>
-                </div>
+                <button onclick="closeContactModal()" class="p-1.5 rounded-full bg-forest-800 text-forest-200 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
             </div>
-        </div>`;
-    });
-}
-
-function showPage(page, navElement) {
-    if(navElement) {
-        document.querySelectorAll('.nav a').forEach(el => el.classList.remove('active-nav'));
-        navElement.classList.add('active-nav');
-    }
-
-    const catalogSec = document.getElementById("catalogSection");
-    const topSearchSec = document.getElementById("topSearchSection");
-    const filterSidebar = document.getElementById("mainFilterSidebar");
-    const valuationSec = document.getElementById("valuationSection");
-    const contactSec = document.getElementById("contactSection");
-    const pageTitle = document.getElementById("pageSectionTitle");
-
-    catalogSec.style.display = "none";
-    topSearchSec.style.display = "none";
-    filterSidebar.style.display = "none";
-    valuationSec.style.display = "none";
-    contactSec.style.display = "none";
-
-    if (page === 'storefront') {
-        catalogSec.style.display = "block";
-        topSearchSec.style.display = "flex";
-        filterSidebar.style.display = "block";
-        pageTitle.innerText = "Featured Properties & Listings";
-        renderProducts(products);
-    } else if (page === 'sale') {
-        catalogSec.style.display = "block";
-        topSearchSec.style.display = "flex";
-        filterSidebar.style.display = "block";
-        pageTitle.innerText = "Properties Available For Sale";
-        renderProducts(products.filter(p => p.purpose === "For Sale"));
-    } else if (page === 'rent') {
-        catalogSec.style.display = "block";
-        topSearchSec.style.display = "flex";
-        filterSidebar.style.display = "block";
-        pageTitle.innerText = "Residential & Commercial Rentals";
-        renderProducts(products.filter(p => p.purpose === "For Rent"));
-    } else if (page === 'apartments') {
-        catalogSec.style.display = "block";
-        topSearchSec.style.display = "flex";
-        filterSidebar.style.display = "block";
-        pageTitle.innerText = "Modern Apartments & Flats";
-        renderProducts(products.filter(p => p.category === "Apartment"));
-    } else if (page === 'villas') {
-        catalogSec.style.display = "block";
-        topSearchSec.style.display = "flex";
-        filterSidebar.style.display = "block";
-        pageTitle.innerText = "Standalone Villas & Houses";
-        renderProducts(products.filter(p => p.category === "Villa"));
-    } else if (page === 'valuation') {
-        valuationSec.style.display = "block";
-    } else if (page === 'contact') {
-        contactSec.style.display = "block";
-    }
-}
-
-function openModal(id){
-    const item = products.find(p => p.id === id);
-    document.getElementById("itemModal").style.display = "flex";
-    
-    const mainImg = document.getElementById("modalMainImage");
-    mainImg.src = item.images[0];
-    
-    const thumbsContainer = document.getElementById("modalThumbnails");
-    thumbsContainer.innerHTML = "";
-    item.images.forEach((imgSrc, idx) => {
-        thumbsContainer.innerHTML += `
-            <img src="${imgSrc}" class="gallery-thumb ${idx === 0 ? 'active-thumb' : ''}" onclick="switchGalleryImg('${imgSrc}', this)">
-        `;
-    });
-
-    document.getElementById("modalTitle").innerText = item.name;
-    document.getElementById("modalLocation").innerHTML = `<i class="fa fa-map-marker-alt"></i> ${item.location}`;
-    document.getElementById("modalStars").innerText = '★'.repeat(item.rating) + '☆'.repeat(5 - item.rating);
-    
-    const effPrice = getEffectivePrice(item);
-    const hasDiscount = item.discount > 0;
-    const suffix = item.purpose === "For Rent" ? "/ month" : "";
-    
-    document.getElementById("modalPriceBox").innerHTML = `
-        <span style="font-size:22px; font-weight:bold; color: #e67e22;">KSh ${effPrice.toLocaleString()} ${suffix}</span>
-        ${hasDiscount ? `<span style="font-size:14px; color:#888; text-decoration:line-through; margin-left:10px;">KSh ${item.basePrice.toLocaleString()} (-${item.discount}%)</span>` : ''}
-    `;
-
-    document.getElementById("modalItemInfo").innerHTML = `
-        <div>Purpose: <b>${item.purpose}</b></div>
-        <div>Type: <b>${item.category}</b></div>
-        <div>Bedrooms: <b>${item.bedrooms > 0 ? item.bedrooms : 'Studio/Commercial'}</b></div>
-        <div>Status: <b>${item.inStock ? 'Available' : 'Occupied'}</b></div>`;
-
-    const related = products.filter(p => p.category === item.category && p.id !== item.id);
-    const relatedGrid = document.getElementById("relatedGrid");
-    relatedGrid.innerHTML = "";
-    if(related.length === 0) {
-        relatedGrid.innerHTML = "<p style='font-size:13px; color:#777;'>No similar properties listed at the moment.</p>";
-    } else {
-        related.forEach(rel => {
-            const relEff = getEffectivePrice(rel);
-            relatedGrid.innerHTML += `
-            <div class="related-card" onclick="openModal(${rel.id})">
-                <img src="${rel.images[0]}">
-                <div style="font-size:12px; font-weight:bold; margin-top:5px;">${rel.name}</div>
-                <div style="font-size:12px; color:#e67e22;">KSh ${relEff.toLocaleString()}</div>
-            </div>`;
-        });
-    }
-}
-
-function switchGalleryImg(imgSrc, thumbEl) {
-    document.getElementById("modalMainImage").src = imgSrc;
-    document.querySelectorAll(".gallery-thumb").forEach(el => el.classList.remove("active-thumb"));
-    thumbEl.classList.add("active-thumb");
-}
-
-function closeModal(id){ document.getElementById(id).style.display = "none"; }
-
-function addToCart(id) {
-    const item = products.find(p => p.id === id);
-    const existing = cart.find(c => c.id === id);
-    if(existing) { alert("Property is already in your saved list!"); }
-    else { cart.push({ ...item, qty: 1 }); }
-    updateCartUI();
-    alert(`${item.name} added to saved properties!`);
-}
-
-function updateCartUI() {
-    document.getElementById("cartCount").innerText = cart.length;
-    const cartList = document.getElementById("cartItemsList");
-    cartList.innerHTML = "";
-    let total = 0;
-    cart.forEach((item, idx) => {
-        const effPrice = getEffectivePrice(item);
-        const holdingFee = item.purpose === "For Rent" ? effPrice : Math.round(effPrice * 0.05);
-        total += holdingFee;
-        cartList.innerHTML += `
-        <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #eee;">
-            <div>
-                <b>${item.name}</b><br>
-                <small>${item.purpose} - Deposit Fee: KSh ${holdingFee.toLocaleString()}</small>
-            </div>
-            <div>
-                <b>KSh ${holdingFee.toLocaleString()}</b>
-                <button onclick="removeFromCart(${idx})" style="background:none; border:none; color:red; margin-left:8px; cursor:pointer;"><i class="fa fa-trash"></i></button>
-            </div>
-        </div>`;
-    });
-    document.getElementById("cartTotalPrice").innerText = `KSh ${total.toLocaleString()}`;
-}
-
-function removeFromCart(index) {
-    cart.splice(index, 1);
-    updateCartUI();
-}
-
-function openCartModal() {
-    updateCartUI();
-    document.getElementById("cartModal").style.display = "flex";
-}
-
-function selectPayment(method) {
-    selectedPaymentMethod = method;
-    document.querySelectorAll('.payment-method-card').forEach(el => el.classList.remove('active'));
-    if(method === 'mpesa') {
-        document.getElementById('payMpesa').classList.add('active');
-        document.getElementById('mpesaFields').style.display = 'block';
-        document.getElementById('cardFields').style.display = 'none';
-    } else if(method === 'card') {
-        document.getElementById('payCard').classList.add('active');
-        document.getElementById('mpesaFields').style.display = 'none';
-        document.getElementById('cardFields').style.display = 'grid';
-    } else {
-        document.getElementById('payCod').classList.add('active');
-        document.getElementById('mpesaFields').style.display = 'none';
-        document.getElementById('cardFields').style.display = 'none';
-    }
-}
-
-function processPayment(e) {
-    e.preventDefault();
-    if(cart.length === 0) { alert("No saved properties to reserve!"); return; }
-    
-    const propertyNames = cart.map(c => c.name).join(", ");
-    inquiriesList.push({
-        id: "INQ-" + (200 + inquiriesList.length + 1),
-        customer_name: "Web Deposit Client",
-        customer_email: "client@reservation.com",
-        phone: selectedPaymentMethod === 'mpesa' ? document.getElementById("mpesaPhone").value || "N/A" : "Card Client",
-        message: `Down-payment Reservation placed via ${selectedPaymentMethod.toUpperCase()} for: ${propertyNames}`,
-        status: "Pending",
-        assigned_to: null,
-        response_message: "",
-        answered_at: null
-    });
-
-    if(selectedPaymentMethod === 'mpesa') {
-        alert("M-Pesa payment prompt sent. Please confirm PIN to place holding deposit.");
-    } else {
-        alert("Holding deposit received! An agent will prepare your sale/lease contract.");
-    }
-    cart = [];
-    updateCartUI();
-    closeModal("cartModal");
-}
-
-function handleContactInquiry(e) {
-    e.preventDefault();
-    const name = document.getElementById("inqName").value;
-    const email = document.getElementById("inqEmail").value;
-    const phone = document.getElementById("inqPhone").value;
-    const category = document.getElementById("inqType").value;
-    const details = document.getElementById("inqMessage").value;
-
-    inquiriesList.push({
-        id: "INQ-" + (200 + inquiriesList.length + 1),
-        customer_name: name,
-        customer_email: email,
-        phone: phone,
-        message: `[${category}] ${details}`,
-        status: "Pending",
-        assigned_to: null,
-        response_message: "",
-        answered_at: null
-    });
-
-    alert("Inquiry submitted! A salesperson will follow up shortly.");
-    e.target.reset();
-}
-
-document.getElementById("mainLogo").addEventListener("click", () => {
-    document.getElementById("adminLoginModal").style.display = "flex";
-});
-
-document.getElementById("adminLoginForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const email = document.getElementById("adminEmail").value;
-    const pwd = document.getElementById("adminPassword").value;
-
-    if((email === "adminacaciabooks@gmail.com" || email === "admin@haven.com") && pwd === "admin123") {
-        closeModal("adminLoginModal");
-        activateAdminDashboard();
-    } else { 
-        alert("Invalid credentials. Access denied."); 
-    }
-});
-
-function activateAdminDashboard() {
-    document.getElementById("publicContainer").style.display = "none";
-    document.getElementById("adminContainer").style.display = "flex";
-    document.getElementById("mainNavbar").innerHTML = `
-        <span style="color:#e67e22; font-weight:bold;"><i class="fa fa-user-tie"></i> Agent Portal</span>
-        <a href="#" onclick="location.reload()" style="background:#e67e22; padding:6px 12px; border-radius:4px; margin-left:10px;"><i class="fa fa-sign-out-alt"></i> Logout</a>`;
-    renderAdminTables();
-}
-
-function switchAdminTab(tab) {
-    document.querySelectorAll('.admin-panel-card').forEach(el => el.style.display = 'none');
-    document.querySelectorAll('.admin-sidebar-menu li').forEach(el => el.classList.remove('active-admin-tab'));
-    document.getElementById(`panel-${tab}`).style.display = 'block';
-    event.currentTarget.classList.add('active-admin-tab');
-}
-
-
-function renderAdminTables() {
-    // 1. REVENUE & CONTRACTS
-    const invTable = document.getElementById("adminInvoiceTableBody");
-    invTable.innerHTML = "";
-    let grossSales = 0;
-
-    invoices.forEach(inv => {
-        if(inv.status === "Paid") grossSales += inv.amount;
-        invTable.innerHTML += `
-        <tr>
-            <td><b>${inv.id}</b></td>
-            <td>${inv.customer}</td>
-            <td>${inv.product}</td>
-            <td>${inv.salesRep}</td>
-            <td>KSh ${inv.amount.toLocaleString()}</td>
-            <td><span class="status-badge ${inv.status === 'Paid' ? 'status-success' : 'status-pending'}">${inv.status}</span></td>
-            <td>
-                <button class="action-btn btn-edit" onclick="editInvoice('${inv.id}')"><i class="fa fa-edit"></i> Edit</button>
-                <button class="action-btn btn-delete" onclick="deleteInvoice('${inv.id}')"><i class="fa fa-trash"></i> Delete</button>
-            </td>
-        </tr>`;
-    });
-
-    document.getElementById("revenueGrossSales").innerText = "KSh " + grossSales.toLocaleString();
-
-  
-    const inqFilter = document.getElementById("inquiryStatusFilter") ? document.getElementById("inquiryStatusFilter").value : "All";
-    const inqTable = document.getElementById("adminInquiriesTableBody");
-    inqTable.innerHTML = "";
-
-    const filteredInquiries = inquiriesList.filter(inq => inqFilter === "All" || inq.status === inqFilter);
-
-    filteredInquiries.forEach((inq) => {
-        const salesOptions = employees.map(emp => 
-            `<option value="${emp.id}" ${inq.assigned_to == emp.id ? 'selected' : ''}>${emp.name} (${emp.role})</option>`
-        ).join("");
-
-        let statusClass = "status-pending";
-        if(inq.status === "Answered") statusClass = "status-success";
-        if(inq.status === "In Progress") statusClass = "status-info";
-        if(inq.status === "Archived") statusClass = "status-danger";
-
-        inqTable.innerHTML += `
-        <tr>
-            <td><b>${inq.id}</b></td>
-            <td><b>${inq.customer_name}</b><br><small style="color:#666;">${inq.customer_email}<br>${inq.phone}</small></td>
-            <td style="max-width:200px;"><small>${inq.message}</small>
-                ${inq.response_message ? `<div style="margin-top:5px; padding:4px; background:#e8f0fe; border-radius:4px; font-size:11px;"><b>Reply:</b> ${inq.response_message}</div>` : ''}
-            </td>
-            <td>
-                <select onchange="assignInquiry('${inq.id}', this.value)" style="padding:4px; border-radius:4px; font-size:12px;">
-                    <option value="">Unassigned</option>
-                    ${salesOptions}
-                </select>
-            </td>
-            <td><span class="status-badge ${statusClass}">${inq.status}</span></td>
-            <td>
-                <button class="action-btn btn-approve" onclick="openReplyInquiryModal('${inq.id}')"><i class="fa fa-reply"></i> Respond</button>
-                <button class="action-btn btn-delete" onclick="archiveInquiry('${inq.id}')"><i class="fa fa-archive"></i> Archive</button>
-            </td>
-        </tr>`;
-    });
-
-    
-    const galGrid = document.getElementById("adminGalleryGrid");
-    galGrid.innerHTML = "";
-    galleryMedia.forEach(media => {
-        galGrid.innerHTML += `
-        <div class="gallery-card-admin">
-            <span class="status-badge ${media.status === 'published' ? 'status-success' : 'status-pending'}" style="position:absolute; top:8px; right:8px; z-index:2;">${media.status}</span>
-            <img src="${media.image_url}">
-            <div class="info">
-                <h4>${media.title}</h4>
-                <div style="font-size:11px; color:#e67e22; font-weight:bold;">${media.category}</div>
-                <div style="margin-top:8px; display:flex; justify-content:space-between; align-items:center;">
-                    <button class="action-btn btn-edit" onclick="toggleGalleryStatus(${media.id})"><i class="fa fa-eye"></i> Toggle Status</button>
-                    <button class="action-btn btn-delete" onclick="deleteGalleryItem(${media.id})"><i class="fa fa-trash"></i></button>
-                </div>
-            </div>
-        </div>`;
-    });
-
-   
-    const prodTable = document.getElementById("adminProductsTableBody");
-    prodTable.innerHTML = "";
-    products.forEach(p => {
-        const eff = getEffectivePrice(p);
-        prodTable.innerHTML += `
-        <tr>
-            <td><b>${p.name}</b></td>
-            <td>${p.purpose}</td>
-            <td>KSh ${p.basePrice.toLocaleString()}</td>
-            <td><span style="color: ${p.discount > 0 ? '#e74c3c':'#333'}; font-weight: bold;">${p.discount}%</span></td>
-            <td><b style="color:#e67e22;">KSh ${eff.toLocaleString()}</b></td>
-            <td><span class="status-badge ${p.inStock ? 'status-success':'status-pending'}">${p.inStock ? 'Available':'Occupied'}</span></td>
-            <td>
-                <button class="action-btn btn-edit" onclick="openDiscountModal(${p.id})"><i class="fa fa-percent"></i> Discount</button>
-            </td>
-        </tr>`;
-    });
-
-  
-    const empTable = document.getElementById("adminEmployeesTableBody");
-    const commTable = document.getElementById("adminCommissionTableBody");
-    empTable.innerHTML = ""; commTable.innerHTML = "";
-    let totalComm = 0;
-    
-    employees.forEach(e => {
-        const salesVolume = invoices
-            .filter(i => i.salesRep === e.name && i.status === "Paid")
-            .reduce((sum, i) => sum + i.amount, 0);
-        const commissionEarned = (salesVolume * e.rate) / 100;
-        totalComm += commissionEarned;
-
-        empTable.innerHTML += `
-        <tr>
-            <td><b>${e.name}</b><br><small style="color:#666;">${e.email}</small></td>
-            <td><span class="status-badge status-info">${e.role}</span></td>
-            <td><span class="status-badge ${e.status === 'active' ? 'status-success' : 'status-danger'}">${e.status}</span></td>
-            <td>
-                <button class="action-btn btn-edit" onclick="toggleEmployeeStatus(${e.id})"><i class="fa fa-power-off"></i> Toggle Status</button>
-            </td>
-        </tr>`;
-
-        commTable.innerHTML += `<tr><td><b>${e.name}</b></td><td>${e.role}</td><td>KSh ${salesVolume.toLocaleString()}</td><td>${e.rate}%</td><td style="color:#137333; font-weight:bold;">KSh ${commissionEarned.toLocaleString()}</td></tr>`;
-    });
-
-    document.getElementById("revenueCommissionsPaid").innerText = "KSh " + totalComm.toLocaleString();
-}
-
-function assignInquiry(inqId, salespersonId) {
-    const inq = inquiriesList.find(i => i.id === inqId);
-    if(inq) {
-        inq.assigned_to = salespersonId ? parseInt(salespersonId) : null;
-        if(inq.status === "Pending" && salespersonId) inq.status = "In Progress";
-        renderAdminTables();
-        alert(`Inquiry ${inqId} assigned successfully!`);
-    }
-}
-
-function archiveInquiry(inqId) {
-    const inq = inquiriesList.find(i => i.id === inqId);
-    if(inq) {
-        inq.status = "Archived";
-        renderAdminTables();
-    }
-}
-
-function openReplyInquiryModal(inqId) {
-    const inq = inquiriesList.find(i => i.id === inqId);
-    if(!inq) return;
-
-    document.getElementById("replyInquiryId").value = inq.id;
-    document.getElementById("replyRecipientText").innerText = `${inq.customer_name} (${inq.customer_email})`;
-    document.getElementById("replyQueryText").innerText = `"${inq.message}"`;
-    document.getElementById("replyMessageText").value = inq.response_message || "";
-    document.getElementById("inquiryReplyModal").style.display = "flex";
-}
-
-document.getElementById("inquiryReplyForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const inqId = document.getElementById("replyInquiryId").value;
-    const responseMsg = document.getElementById("replyMessageText").value;
-
-    const inq = inquiriesList.find(i => i.id === inqId);
-    if(inq) {
-        inq.response_message = responseMsg;
-        inq.status = "Answered";
-        inq.answered_at = new Date().toISOString().replace('T', ' ').substring(0, 16);
-        alert(`Automatic email response triggered and sent to ${inq.customer_email}!`);
-    }
-
-    renderAdminTables();
-    closeModal("inquiryReplyModal");
-});
-
-function openAddGalleryModal() {
-    document.getElementById("addGalleryModal").style.display = "flex";
-}
-
-document.getElementById("addGalleryForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const title = document.getElementById("galTitle").value;
-    const urlStr = document.getElementById("galUrl").value;
-    const category = document.getElementById("galCategory").value;
-    const status = document.getElementById("galStatus").value;
-
-    const urls = urlStr.split(",").map(u => u.trim());
-    urls.forEach((u) => {
-        if(u) {
-            galleryMedia.unshift({
-                id: galleryMedia.length + 1,
-                title: title,
-                image_url: u,
-                category: category,
-                status: status,
-                created_at: new Date().toISOString().substring(0, 10)
-            });
-        }
-    });
-
-    renderAdminTables();
-    closeModal("addGalleryModal");
-    e.target.reset();
-    alert("Gallery media asset(s) uploaded successfully!");
-});
-
-function toggleGalleryStatus(id) {
-    const media = galleryMedia.find(m => m.id === id);
-    if(media) {
-        media.status = media.status === "published" ? "draft" : "published";
-        renderAdminTables();
-    }
-}
-
-function deleteGalleryItem(id) {
-    if(confirm("Delete gallery media item?")) {
-        galleryMedia = galleryMedia.filter(m => m.id !== id);
-        renderAdminTables();
-    }
-}
-
-
-document.getElementById("addEmployeeForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = document.getElementById("empName").value;
-    const email = document.getElementById("empEmail").value;
-    const phone = document.getElementById("empPhone").value;
-    const role = document.getElementById("empRole").value;
-    const rate = parseFloat(document.getElementById("empCommRate").value);
-
-    employees.push({
-        id: 100 + employees.length + 1,
-        name: name,
-        email: email,
-        phone: phone,
-        role: role,
-        rate: rate,
-        status: "active",
-        created_at: new Date().toISOString().substring(0, 10)
-    });
-
-    renderAdminTables();
-    e.target.reset();
-    alert(`Account for ${name} (${role}) created successfully!`);
-});
-
-function toggleEmployeeStatus(empId) {
-    const emp = employees.find(e => e.id === empId);
-    if(emp) {
-        emp.status = emp.status === "active" ? "inactive" : "active";
-        renderAdminTables();
-    }
-}
-
-function openDiscountModal(id) {
-    const item = products.find(p => p.id === id);
-    document.getElementById("discProdId").value = item.id;
-    document.getElementById("discProdNameDisplay").innerText = item.name;
-    document.getElementById("discValue").value = item.discount;
-    document.getElementById("discountModal").style.display = "flex";
-}
-
-document.getElementById("discountForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const id = parseInt(document.getElementById("discProdId").value);
-    const newDisc = parseFloat(document.getElementById("discValue").value);
-
-    const item = products.find(p => p.id === id);
-    if(item) { item.discount = newDisc; }
-
-    renderAdminTables();
-    renderProducts(products);
-    closeModal("discountModal");
-    alert("Discount updated successfully!");
-});
-
-function openInvoiceModal(invId = null) {
-    const repSelect = document.getElementById("invSalesRep");
-    repSelect.innerHTML = employees.map(e => `<option value="${e.name}">${e.name}</option>`).join("");
-
-    if(invId) {
-        const inv = invoices.find(i => i.id === invId);
-        document.getElementById("invoiceModalTitle").innerText = "Edit Contract Record (" + inv.id + ")";
-        document.getElementById("invId").value = inv.id;
-        document.getElementById("invCustomer").value = inv.customer;
-        document.getElementById("invProduct").value = inv.product;
-        document.getElementById("invSalesRep").value = inv.salesRep;
-        document.getElementById("invAmount").value = inv.amount;
-        document.getElementById("invStatus").value = inv.status;
-    } else {
-        document.getElementById("invoiceModalTitle").innerText = "Create Contract Record";
-        document.getElementById("invoiceForm").reset();
-        document.getElementById("invId").value = "";
-    }
-    document.getElementById("invoiceModal").style.display = "flex";
-}
-
-function editInvoice(id) { openInvoiceModal(id); }
-
-function deleteInvoice(id) {
-    if(confirm(`Delete record ${id}?`)) {
-        invoices = invoices.filter(i => i.id !== id);
-        renderAdminTables();
-    }
-}
-
-document.getElementById("invoiceForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const id = document.getElementById("invId").value;
-    const cust = document.getElementById("invCustomer").value;
-    const prod = document.getElementById("invProduct").value;
-    const rep = document.getElementById("invSalesRep").value;
-    const amt = parseFloat(document.getElementById("invAmount").value);
-    const status = document.getElementById("invStatus").value;
-
-    if(id) {
-        const inv = invoices.find(i => i.id === id);
-        if(inv) {
-            inv.customer = cust;
-            inv.product = prod;
-            inv.salesRep = rep;
-            inv.amount = amt;
-            inv.status = status;
-        }
-    } else {
-        invoices.push({
-            id: "RE-" + (9000 + invoices.length + 1),
-            customer: cust,
-            product: prod,
-            salesRep: rep,
-            amount: amt,
-            status: status
-        });
-    }
-
-    renderAdminTables();
-    closeModal("invoiceModal");
-});
-
-function openAddProductModal() {
-    document.getElementById("addProductModal").style.display = "flex";
-}
-
-document.getElementById("addProductForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = document.getElementById("addProdName").value;
-    const purpose = document.getElementById("addProdPurpose").value;
-    const category = document.getElementById("addProdCat").value;
-    const location = document.getElementById("addProdLoc").value;
-    const price = parseFloat(document.getElementById("addProdPrice").value);
-    const beds = parseInt(document.getElementById("addProdBeds").value);
-    const discount = parseFloat(document.getElementById("addProdDiscount").value) || 0;
-    const mainImg = document.getElementById("addProdImage").value;
-    const galleryStr = document.getElementById("addProdGallery").value;
-
-    let galleryArr = [mainImg];
-    if (galleryStr.trim() !== "") {
-        galleryArr = galleryArr.concat(galleryStr.split(",").map(url => url.trim()));
-    }
-
-    products.unshift({
-        id: products.length + 1,
-        name: name,
-        purpose: purpose,
-        category: category,
-        location: location,
-        bedrooms: beds,
-        rating: 5,
-        basePrice: price,
-        discount: discount,
-        inStock: true,
-        images: galleryArr
-    });
-
-    renderProducts(products);
-    renderAdminTables();
-    closeModal("addProductModal");
-    alert("New property published successfully!");
-});
-
-function applyFilters() {
-    const keyword = document.getElementById("filterKeyword").value.toLowerCase();
-    const purpose = document.getElementById("filterPurpose").value;
-    const category = document.getElementById("filterCategory").value;
-    const minPrice = parseFloat(document.getElementById("filterMinPrice").value) || 0;
-    const maxPrice = parseFloat(document.getElementById("filterMaxPrice").value) || Infinity;
-    const bedrooms = document.getElementById("filterBedrooms").value;
-    const inStockOnly = document.getElementById("filterInStockOnly").checked;
-
-    const filtered = products.filter(p => {
-        const eff = getEffectivePrice(p);
-        const matchKeyword = p.name.toLowerCase().includes(keyword) || p.location.toLowerCase().includes(keyword);
-        const matchPurpose = purpose === "All" || p.purpose === purpose;
-        const matchCat = category === "All" || p.category === category;
-        const matchPrice = eff >= minPrice && eff <= maxPrice;
-        const matchBeds = bedrooms === "All" || p.bedrooms >= parseInt(bedrooms);
-        const matchStock = !inStockOnly || p.inStock;
-
-        return matchKeyword && matchPurpose && matchCat && matchPrice && matchBeds && matchStock;
-    });
-
-    renderProducts(filtered);
-}
-
-function resetFilters() {
-    document.getElementById("filterKeyword").value = "";
-    document.getElementById("filterPurpose").value = "All";
-    document.getElementById("filterCategory").value = "All";
-    document.getElementById("filterMinPrice").value = "";
-    document.getElementById("filterMaxPrice").value = "";
-    document.getElementById("filterBedrooms").value = "All";
-    document.getElementById("filterInStockOnly").checked = false;
-    renderProducts(products);
-}
-
-function topSearch() {
-    const q = document.getElementById("topSearchBar").value.toLowerCase();
-    const filtered = products.filter(p => p.name.toLowerCase().includes(q) || p.location.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
-    renderProducts(filtered);
-}
-
-renderProducts(products);
-</script>
-
+            <form onsubmit="handleContactSubmit(event)" class="p-6 space-y-4">
+                <input type="text" required placeholder="Your Name" class="w-full bg-sand-50 border border-sand-300 rounded-xl px-3.5 py-2.5 text-sm">
+                <input type="email" required placeholder="Email Address" class="w-full bg-sand-50 border border-sand-300 rounded-xl px-3.5 py-2.5 text-sm">
+                <textarea rows="3" required placeholder="Tell us what kind of acreage or investment tract you're searching for..." class="w-full bg-sand-50 border border-sand-300 rounded-xl px-3.5 py-2.5 text-sm"></textarea>
+                <button type="submit" class="w-full py-3 bg-forest-800 hover:bg-forest-900 text-white font-semibold text-sm rounded-xl">Request Consultation</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
