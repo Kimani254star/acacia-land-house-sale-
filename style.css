@@ -2408,3 +2408,505 @@ video {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* ==== theme ==== */
+html.dark hr:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *) {
+  color: inherit
+}
+html.dark a:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *) {
+  color: inherit
+}
+html.dark table {
+  border-color: inherit
+}
+html.dark button:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *), html.dark input:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *), html.dark optgroup:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *), html.dark select:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *), html.dark textarea:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *) {
+  color: inherit
+}
+html.dark button, html.dark input:where([type='button']), html.dark input:where([type='reset']), html.dark input:where([type='submit']) {
+  background-color: transparent
+}
+html.dark input::-moz-placeholder, html.dark textarea::-moz-placeholder {
+  color: #9ca3af
+}
+html.dark input::placeholder, html.dark textarea::placeholder {
+  color: #9ca3af
+}
+html.dark .border-amber-400 {
+  --tw-border-opacity: 1;
+  border-color: rgb(251 191 36 / var(--tw-border-opacity, 1))
+}
+html.dark .border-amber-500\/30 {
+  border-color: rgb(245 158 11 / 0.3)
+}
+html.dark .border-forest-200 {
+  --tw-border-opacity: 1;
+  border-color: rgb(47 75 58 / var(--tw-border-opacity, 1))
+}
+html.dark .border-forest-600 {
+  --tw-border-opacity: 1;
+  border-color: rgb(54 101 80 / var(--tw-border-opacity, 1))
+}
+html.dark .border-forest-700 {
+  --tw-border-opacity: 1;
+  border-color: rgb(43 81 64 / var(--tw-border-opacity, 1))
+}
+html.dark .border-forest-700\/60 {
+  border-color: rgb(43 81 64 / 0.6)
+}
+html.dark .border-forest-700\/80 {
+  border-color: rgb(43 81 64 / 0.8)
+}
+html.dark .border-forest-800 {
+  --tw-border-opacity: 1;
+  border-color: rgb(31 61 48 / var(--tw-border-opacity, 1))
+}
+html.dark .border-forest-800\/60 {
+  border-color: rgb(31 61 48 / 0.6)
+}
+html.dark .border-forest-800\/80 {
+  border-color: rgb(31 61 48 / 0.8)
+}
+html.dark .border-forest-950 {
+  --tw-border-opacity: 1;
+  border-color: rgb(12 26 20 / var(--tw-border-opacity, 1))
+}
+html.dark .border-sand-200 {
+  --tw-border-opacity: 1;
+  border-color: rgb(77 68 46 / var(--tw-border-opacity, 1))
+}
+html.dark .border-sand-300 {
+  --tw-border-opacity: 1;
+  border-color: rgb(77 67 46 / var(--tw-border-opacity, 1))
+}
+html.dark .border-sand-300\/80 {
+  border-color: rgb(77 67 46 / 0.8)
+}
+html.dark .border-sand-300\/90 {
+  border-color: rgb(77 67 46 / 0.9)
+}
+html.dark .border-white\/15 {
+  border-color: rgb(61 61 61 / 0.15)
+}
+html.dark .bg-\[\#1a2e25\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(26 46 37 / var(--tw-bg-opacity, 1))
+}
+html.dark .bg-amber-400 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(251 191 36 / var(--tw-bg-opacity, 1))
+}
+html.dark .bg-amber-400\/60 {
+  background-color: rgb(251 191 36 / 0.6)
+}
+html.dark .bg-amber-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(31 28 12 / var(--tw-bg-opacity, 1))
+}
+html.dark .bg-amber-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(245 158 11 / var(--tw-bg-opacity, 1))
+}
+html.dark .bg-amber-500\/20 {
+  background-color: rgb(245 158 11 / 0.2)
+}
+html.dark .bg-black\/45 {
+  background-color: rgb(0 0 0 / 0.45)
+}
+html.dark .bg-black\/50 {
+  background-color: rgb(0 0 0 / 0.5)
+}
+html.dark .bg-black\/60 {
+  background-color: rgb(0 0 0 / 0.6)
+}
+html.dark .bg-emerald-400 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(52 211 153 / var(--tw-bg-opacity, 1))
+}
+html.dark .bg-emerald-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(12 31 22 / var(--tw-bg-opacity, 1))
+}
+html.dark .bg-emerald-600 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(5 150 105 / var(--tw-bg-opacity, 1))
+}
+html.dark .bg-forest-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(38 59 45 / var(--tw-bg-opacity, 1))
+}
+html.dark .bg-forest-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(17 26 21 / var(--tw-bg-opacity, 1))
+}
+html.dark .bg-forest-50\/70 {
+  background-color: rgb(17 26 21 / 0.7)
+}
+html.dark .bg-forest-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(73 128 102 / var(--tw-bg-opacity, 1))
+}
+html.dark .bg-forest-600 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(54 101 80 / var(--tw-bg-opacity, 1))
+}
+html.dark .bg-forest-700 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(43 81 64 / var(--tw-bg-opacity, 1))
+}
+html.dark .bg-forest-800 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(31 61 48 / var(--tw-bg-opacity, 1))
+}
+html.dark .bg-forest-800\/90 {
+  background-color: rgb(31 61 48 / 0.9)
+}
+html.dark .bg-forest-900 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(23 46 36 / var(--tw-bg-opacity, 1))
+}
+html.dark .bg-forest-900\/40 {
+  background-color: rgb(23 46 36 / 0.4)
+}
+html.dark .bg-forest-900\/70 {
+  background-color: rgb(23 46 36 / 0.7)
+}
+html.dark .bg-forest-900\/90 {
+  background-color: rgb(23 46 36 / 0.9)
+}
+html.dark .bg-forest-950 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(12 26 20 / var(--tw-bg-opacity, 1))
+}
+html.dark .bg-forest-950\/80 {
+  background-color: rgb(12 26 20 / 0.8)
+}
+html.dark .bg-forest-950\/90 {
+  background-color: rgb(12 26 20 / 0.9)
+}
+html.dark .bg-sand-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(26 24 17 / var(--tw-bg-opacity, 1))
+}
+html.dark .bg-sand-200 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(59 53 38 / var(--tw-bg-opacity, 1))
+}
+html.dark .bg-sand-200\/80 {
+  background-color: rgb(59 53 38 / 0.8)
+}
+html.dark .bg-sand-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(26 23 17 / var(--tw-bg-opacity, 1))
+}
+html.dark .bg-sky-400 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(56 189 248 / var(--tw-bg-opacity, 1))
+}
+html.dark .bg-sky-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(17 23 26 / var(--tw-bg-opacity, 1))
+}
+html.dark .bg-stone-900\/50 {
+  background-color: rgb(28 25 23 / 0.5)
+}
+html.dark .bg-stone-950\/70 {
+  background-color: rgb(12 10 9 / 0.7)
+}
+html.dark .bg-white {
+  --tw-bg-opacity: 1;
+  background-color: rgb(33 33 33 / var(--tw-bg-opacity, 1))
+}
+html.dark .bg-white\/90 {
+  background-color: rgb(33 33 33 / 0.9)
+}
+html.dark .bg-white\/95 {
+  background-color: rgb(33 33 33 / 0.95)
+}
+html.dark .from-amber-400 {
+  --tw-gradient-from: #fbbf24 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(251 191 36 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to)
+}
+html.dark .from-black\/65 {
+  --tw-gradient-from: rgb(0 0 0 / 0.65) var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(0 0 0 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to)
+}
+html.dark .from-black\/80 {
+  --tw-gradient-from: rgb(0 0 0 / 0.8) var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(0 0 0 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to)
+}
+html.dark .from-forest-950\/90 {
+  --tw-gradient-from: rgb(12 26 20 / 0.9) var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(12 26 20 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to)
+}
+html.dark .via-black\/25 {
+  --tw-gradient-to: rgb(0 0 0 / 0)  var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), rgb(0 0 0 / 0.25) var(--tw-gradient-via-position), var(--tw-gradient-to)
+}
+html.dark .via-transparent {
+  --tw-gradient-to: rgb(0 0 0 / 0)  var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), transparent var(--tw-gradient-via-position), var(--tw-gradient-to)
+}
+html.dark .to-amber-600 {
+  --tw-gradient-to: #d97706 var(--tw-gradient-to-position)
+}
+html.dark .to-black\/20 {
+  --tw-gradient-to: rgb(0 0 0 / 0.2) var(--tw-gradient-to-position)
+}
+html.dark .to-transparent {
+  --tw-gradient-to: transparent var(--tw-gradient-to-position)
+}
+html.dark .text-amber-200:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *) {
+  --tw-text-opacity: 1;
+  color: rgb(253 230 138 / var(--tw-text-opacity, 1))
+}
+html.dark .text-amber-300:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *) {
+  --tw-text-opacity: 1;
+  color: rgb(252 211 77 / var(--tw-text-opacity, 1))
+}
+html.dark .text-amber-400:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *) {
+  --tw-text-opacity: 1;
+  color: rgb(251 191 36 / var(--tw-text-opacity, 1))
+}
+html.dark .text-amber-500:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *) {
+  --tw-text-opacity: 1;
+  color: rgb(249 197 108 / var(--tw-text-opacity, 1))
+}
+html.dark .text-amber-600:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *) {
+  --tw-text-opacity: 1;
+  color: rgb(251 184 106 / var(--tw-text-opacity, 1))
+}
+html.dark .text-amber-700:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *) {
+  --tw-text-opacity: 1;
+  color: rgb(248 169 109 / var(--tw-text-opacity, 1))
+}
+html.dark .text-emerald-400:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *) {
+  --tw-text-opacity: 1;
+  color: rgb(129 228 192 / var(--tw-text-opacity, 1))
+}
+html.dark .text-emerald-700:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *) {
+  --tw-text-opacity: 1;
+  color: rgb(107 250 209 / var(--tw-text-opacity, 1))
+}
+html.dark .text-forest-100:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *) {
+  --tw-text-opacity: 1;
+  color: rgb(224 236 228 / var(--tw-text-opacity, 1))
+}
+html.dark .text-forest-200:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *) {
+  --tw-text-opacity: 1;
+  color: rgb(194 217 203 / var(--tw-text-opacity, 1))
+}
+html.dark .text-forest-300:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *) {
+  --tw-text-opacity: 1;
+  color: rgb(152 190 170 / var(--tw-text-opacity, 1))
+}
+html.dark .text-forest-400:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *) {
+  --tw-text-opacity: 1;
+  color: rgb(129 171 151 / var(--tw-text-opacity, 1))
+}
+html.dark .text-forest-600:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *) {
+  --tw-text-opacity: 1;
+  color: rgb(175 201 189 / var(--tw-text-opacity, 1))
+}
+html.dark .text-forest-700:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *) {
+  --tw-text-opacity: 1;
+  color: rgb(188 210 200 / var(--tw-text-opacity, 1))
+}
+html.dark .text-forest-800:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *) {
+  --tw-text-opacity: 1;
+  color: rgb(201 219 211 / var(--tw-text-opacity, 1))
+}
+html.dark .text-forest-900:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *) {
+  --tw-text-opacity: 1;
+  color: rgb(211 225 219 / var(--tw-text-opacity, 1))
+}
+html.dark .text-forest-950:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *) {
+  --tw-text-opacity: 1;
+  color: rgb(150 207 183 / var(--tw-text-opacity, 1))
+}
+html.dark .text-rose-400:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *) {
+  --tw-text-opacity: 1;
+  color: rgb(251 113 133 / var(--tw-text-opacity, 1))
+}
+html.dark .text-rose-500:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *) {
+  --tw-text-opacity: 1;
+  color: rgb(244 63 94 / var(--tw-text-opacity, 1))
+}
+html.dark .text-sand-50:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *) {
+  --tw-text-opacity: 1;
+  color: rgb(252 251 249 / var(--tw-text-opacity, 1))
+}
+html.dark .text-sky-400:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *) {
+  --tw-text-opacity: 1;
+  color: rgb(56 189 248 / var(--tw-text-opacity, 1))
+}
+html.dark .text-sky-700:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *) {
+  --tw-text-opacity: 1;
+  color: rgb(105 200 252 / var(--tw-text-opacity, 1))
+}
+html.dark .text-stone-200:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *) {
+  --tw-text-opacity: 1;
+  color: rgb(231 229 228 / var(--tw-text-opacity, 1))
+}
+html.dark .text-stone-400:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *) {
+  --tw-text-opacity: 1;
+  color: rgb(168 162 158 / var(--tw-text-opacity, 1))
+}
+html.dark .text-stone-500:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *) {
+  --tw-text-opacity: 1;
+  color: rgb(167 162 158 / var(--tw-text-opacity, 1))
+}
+html.dark .text-stone-600:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *) {
+  --tw-text-opacity: 1;
+  color: rgb(188 185 181 / var(--tw-text-opacity, 1))
+}
+html.dark .text-stone-700:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *) {
+  --tw-text-opacity: 1;
+  color: rgb(201 197 194 / var(--tw-text-opacity, 1))
+}
+html.dark .text-stone-800:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *) {
+  --tw-text-opacity: 1;
+  color: rgb(218 214 213 / var(--tw-text-opacity, 1))
+}
+html.dark .text-white:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *) {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1))
+}
+html.dark .selection\:bg-forest-800 *::-moz-selection {
+  --tw-bg-opacity: 1;
+  background-color: rgb(31 61 48 / var(--tw-bg-opacity, 1))
+}
+html.dark .selection\:bg-forest-800 *::selection {
+  --tw-bg-opacity: 1;
+  background-color: rgb(31 61 48 / var(--tw-bg-opacity, 1))
+}
+html.dark .selection\:text-white *::-moz-selection {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1))
+}
+html.dark .selection\:text-white *::selection {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1))
+}
+html.dark .selection\:bg-forest-800::-moz-selection {
+  --tw-bg-opacity: 1;
+  background-color: rgb(31 61 48 / var(--tw-bg-opacity, 1))
+}
+html.dark .selection\:bg-forest-800::selection {
+  --tw-bg-opacity: 1;
+  background-color: rgb(31 61 48 / var(--tw-bg-opacity, 1))
+}
+html.dark .selection\:text-white::-moz-selection {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1))
+}
+html.dark .selection\:text-white::selection {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1))
+}
+html.dark .placeholder\:text-forest-500::-moz-placeholder {
+  --tw-text-opacity: 1;
+  color: rgb(155 189 173 / var(--tw-text-opacity, 1))
+}
+html.dark .placeholder\:text-forest-500::placeholder {
+  --tw-text-opacity: 1;
+  color: rgb(155 189 173 / var(--tw-text-opacity, 1))
+}
+html.dark .placeholder\:text-stone-400::-moz-placeholder {
+  --tw-text-opacity: 1;
+  color: rgb(168 162 158 / var(--tw-text-opacity, 1))
+}
+html.dark .placeholder\:text-stone-400::placeholder {
+  --tw-text-opacity: 1;
+  color: rgb(168 162 158 / var(--tw-text-opacity, 1))
+}
+html.dark .hover\:border-amber-400:hover {
+  --tw-border-opacity: 1;
+  border-color: rgb(251 191 36 / var(--tw-border-opacity, 1))
+}
+html.dark .hover\:border-forest-300:hover {
+  --tw-border-opacity: 1;
+  border-color: rgb(47 75 60 / var(--tw-border-opacity, 1))
+}
+html.dark .hover\:border-stone-400:hover {
+  --tw-border-opacity: 1;
+  border-color: rgb(168 162 158 / var(--tw-border-opacity, 1))
+}
+html.dark .hover\:bg-amber-400:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(251 191 36 / var(--tw-bg-opacity, 1))
+}
+html.dark .hover\:bg-black:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(0 0 0 / var(--tw-bg-opacity, 1))
+}
+html.dark .hover\:bg-forest-800:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(31 61 48 / var(--tw-bg-opacity, 1))
+}
+html.dark .hover\:bg-forest-900:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(23 46 36 / var(--tw-bg-opacity, 1))
+}
+html.dark .hover\:bg-sand-100:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(26 24 17 / var(--tw-bg-opacity, 1))
+}
+html.dark .hover\:bg-sand-200:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(59 53 38 / var(--tw-bg-opacity, 1))
+}
+html.dark .hover\:bg-white:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(33 33 33 / var(--tw-bg-opacity, 1))
+}
+html.dark .hover\:text-amber-300:hover:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *) {
+  --tw-text-opacity: 1;
+  color: rgb(252 211 77 / var(--tw-text-opacity, 1))
+}
+html.dark .hover\:text-stone-900:hover:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *) {
+  --tw-text-opacity: 1;
+  color: rgb(227 224 221 / var(--tw-text-opacity, 1))
+}
+html.dark .hover\:text-white:hover:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *) {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1))
+}
+html.dark .focus\:border-amber-400:focus {
+  --tw-border-opacity: 1;
+  border-color: rgb(251 191 36 / var(--tw-border-opacity, 1))
+}
+html.dark .focus\:border-forest-700:focus {
+  --tw-border-opacity: 1;
+  border-color: rgb(43 81 64 / var(--tw-border-opacity, 1))
+}
+html.dark .focus\:bg-white:focus {
+  --tw-bg-opacity: 1;
+  background-color: rgb(33 33 33 / var(--tw-bg-opacity, 1))
+}
+html.dark .group:hover .group-hover\:bg-white {
+  --tw-bg-opacity: 1;
+  background-color: rgb(33 33 33 / var(--tw-bg-opacity, 1))
+}
+html.dark .group:hover .group-hover\:text-forest-700:not(:where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400), :where(.bg-amber-400,.bg-amber-500,.bg-emerald-400,.bg-sky-400) *) {
+  --tw-text-opacity: 1;
+  color: rgb(188 210 200 / var(--tw-text-opacity, 1))
+}
+html.dark { color-scheme: dark; }
+#theme-toggle { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 45; width: 2.75rem; height: 2.75rem; border-radius: 9999px; border: 1px solid rgb(128 128 128 / .4); background: #111827; color: #fff; font-size: 1.15rem; box-shadow: 0 6px 20px rgb(0 0 0 / .3); cursor: pointer; }
+html.dark #theme-toggle, html:not(.light).cask #theme-toggle { background: #f8fafc; color: #111827; }
+#toast-container { bottom: 4.75rem; }
+
+/* Currency switcher */
+#currency-box { margin: .75rem 1rem 0; padding: .6rem .75rem; border: 1px solid rgb(128 128 128 / .35); border-radius: .75rem; font-size: .75rem; flex-shrink: 0; }
+#currency-box label { display: block; font-weight: 700; margin-bottom: .35rem; opacity: .75; }
+#currency-box select, #currency-box input { background: transparent; color: inherit; border: 1px solid rgb(128 128 128 / .45); border-radius: .5rem; padding: .3rem .4rem; }
+#currency-box select { width: 100%; }
+#currency-box option { background: #fff; color: #111827; }
+#currency-box input { width: 5.5rem; }
+#currency-box button { text-decoration: underline; margin-left: .25rem; }
+#currency-rate-row { margin-top: .4rem; }
+#currency-rate-row[hidden] { display: none; }
